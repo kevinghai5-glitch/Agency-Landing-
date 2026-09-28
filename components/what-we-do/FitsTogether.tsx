@@ -87,38 +87,54 @@ const OFF_THE_BOARD: Rich = [
 
 export default function FitsTogether({ onOpen }: { onOpen: (id: string) => void }) {
   return (
-    <div>
+    // The map is a diagram, not a text column: past ~1000px the ink band's
+    // three labels drift apart and every pipeline row trails dead space, so
+    // it holds its own width inside the wider page.
+    <div className="mx-auto max-w-[1000px]">
       {/* part 1 · five ways in */}
       <p className="mb-3 text-[13px] font-bold text-accent-text">Five ways in</p>
-      <ul className="grid grid-cols-1 gap-2.5 md:grid-cols-5">
+      {/* Five identical cards — same width, same height, whether or not the
+          door is conditional. The "if it fits" marker is a small label
+          INSIDE the card so it can never change its size. */}
+      <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-5">
         {WAYS.map((w) => (
-          <li key={w.id}>
+          <li key={w.id} className="flex">
             <button
               type="button"
               onClick={() => onOpen(w.id)}
-              className="flex min-h-[52px] w-full flex-col justify-center gap-0.5 rounded-2xl bg-surface px-4 py-3.5 text-left text-[15px] font-semibold leading-snug text-ink shadow-soft transition-shadow hover:shadow-panelcard focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
+              className="flex min-h-[76px] w-full flex-col justify-center gap-1 rounded-2xl bg-surface px-4 py-3.5 text-left text-[15px] font-semibold leading-snug text-ink shadow-soft transition-shadow hover:shadow-panelcard focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
             >
-              <span className={w.fits ? "text-muted" : ""}>{w.label}</span>
-              {w.fits && (
-                <span className="text-xs font-bold text-muted">
-                  If it fits
-                </span>
-              )}
+              <span>{w.label}</span>
+              <span
+                className={cn(
+                  "text-[11px] font-bold uppercase tracking-[0.12em] text-accent-text",
+                  !w.fits && "invisible",
+                )}
+              >
+                If it fits
+              </span>
             </button>
           </li>
         ))}
       </ul>
 
-      <Connector />
+      {/* Five inputs converging: a rule across the whole row, then one drop
+          into the band. (Two centred ticks read as "only the middle card
+          feeds this".) */}
+      <Converge />
 
       {/* part 2 · the chain */}
       <div className="rounded-[20px] bg-ink px-5 py-5 md:px-[26px]">
         <p className="text-[13px] font-bold text-on-ink-accent">
           The same chain, built once
         </p>
-        <ul className="mt-2.5 grid grid-cols-1 gap-1.5 text-[15px] font-semibold leading-snug text-bg md:grid-cols-3 md:gap-6">
-          {CHAIN.map((c) => (
-            <li key={c}>{c}</li>
+        {/* Three equal columns, ruled apart, so it reads as a sequence
+            rather than three labels in a void. One column on phones. */}
+        <ul className="mt-3 grid grid-cols-1 gap-2.5 text-[15px] font-semibold leading-snug text-bg md:grid-cols-3 md:gap-0 md:divide-x md:divide-on-ink-rule">
+          {CHAIN.map((c, i) => (
+            <li key={c} className={cn("md:px-6", i === 0 && "md:pl-0", i === 2 && "md:pr-0")}>
+              {c}
+            </li>
           ))}
         </ul>
       </div>
@@ -136,13 +152,26 @@ export default function FitsTogether({ onOpen }: { onOpen: (id: string) => void 
             className="grid grid-cols-1 gap-y-1.5 border-b border-panel-2 py-[15px] last:border-b-0 md:grid-cols-[200px_minmax(0,1fr)] md:items-center md:gap-x-6"
           >
             <div className="flex items-center gap-3.5 -ml-[7px]">
-              <span aria-hidden="true" className="h-3 w-3 flex-none rounded-full bg-accent" />
-              <span className="text-[17px] font-bold leading-snug tracking-[-0.02em] text-ink">
+              <span
+                aria-hidden="true"
+                className={cn(
+                  "h-3 w-3 flex-none rounded-full",
+                  s.muted ? "bg-accent/40" : "bg-accent",
+                )}
+              />
+              <span
+                className={cn(
+                  "text-[17px] leading-snug tracking-[-0.02em]",
+                  s.muted ? "font-semibold text-muted" : "font-bold text-ink",
+                )}
+              >
                 {s.name}
               </span>
             </div>
+            {/* A stage that fires something is ink with its workflow names
+                set bold; a stage that fires nothing is muted throughout. */}
             <p className={cn("pl-[19px] text-[15px] leading-[1.5] md:pl-0", s.muted ? "text-muted" : "text-ink")}>
-              <RichText parts={s.text} onOpen={onOpen} />
+              <RichText parts={s.text} onOpen={onOpen} muted={s.muted} />
             </p>
           </li>
         ))}
@@ -159,6 +188,7 @@ export default function FitsTogether({ onOpen }: { onOpen: (id: string) => void 
   );
 }
 
+/** Band → pipeline: one vertical line. */
 function Connector() {
   return (
     <div aria-hidden="true" className="flex justify-center py-1.5">
@@ -167,9 +197,28 @@ function Connector() {
   );
 }
 
+/** The five doors → the chain: a rule across the row, then one drop. */
+function Converge() {
+  return (
+    <div aria-hidden="true" className="flex flex-col items-center pb-1.5 pt-3">
+      <span className="h-[14px] w-[2px] bg-accent" />
+      <span className="h-px w-full bg-accent/45" />
+      <span className="h-[26px] w-[2px] bg-accent" />
+    </div>
+  );
+}
+
 /** Plain text with workflow names as inline text buttons. The negative
  *  vertical margin gives each a 44px hit area without moving the line. */
-function RichText({ parts, onOpen }: { parts: Rich; onOpen: (id: string) => void }): ReactNode {
+function RichText({
+  parts,
+  onOpen,
+  muted,
+}: {
+  parts: Rich;
+  onOpen: (id: string) => void;
+  muted?: boolean;
+}): ReactNode {
   return (
     <>
       {parts.map((part, i) =>
@@ -180,7 +229,10 @@ function RichText({ parts, onOpen }: { parts: Rich; onOpen: (id: string) => void
             key={i}
             type="button"
             onClick={() => onOpen(part.id)}
-            className="-my-[11px] inline rounded-md py-[11px] font-bold text-ink decoration-accent underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            className={cn(
+              "-my-[11px] inline rounded-md py-[11px] decoration-accent underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent",
+              muted ? "font-medium text-muted" : "font-bold text-ink",
+            )}
           >
             {part.label}
           </button>

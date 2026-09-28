@@ -2,6 +2,21 @@ import { BOOKING_URL } from "@/config/brand";
 import { cn } from "@/lib/utils";
 
 /**
+ * ⚠️ These class names are written out IN FULL on purpose. `.pill--gold`
+ * and friends live in a Tailwind `@layer components` block, and Tailwind
+ * keeps such a rule only when it finds the literal string in the source.
+ * A computed `\`pill--${variant}\`` is invisible to that scan, so the gold
+ * rule got dropped from the stylesheet the moment the last hard-coded
+ * "pill pill--gold" was deleted elsewhere — every gold button silently
+ * lost its background. Keep the literals.
+ */
+const VARIANT = {
+  gold: "pill--gold",
+  white: "pill--white",
+  ink: "pill--ink",
+} as const;
+
+/**
  * "Book a demo →" — the site's ONE conversion action, a gold pill.
  * Same GoHighLevel calendar everywhere. Server component: nothing to
  * pre-fill, plain link. `variant="white"` is the quiet secondary pill.
@@ -34,7 +49,7 @@ export default function BookingButton({
       href={BOOKING_URL}
       target="_blank"
       rel="noopener noreferrer"
-      className={cn("pill", `pill--${variant}`, className)}
+      className={cn("pill", VARIANT[variant], className)}
     >
       {label}
     </a>

@@ -135,7 +135,7 @@ export const SCAN_URL = "/scan";
 export const NAV_LINKS = [
   { href: HOME_URL, label: "Home" },
   { href: WHAT_WE_DO_URL, label: "What we do" },
-  { href: SCAN_URL, label: "Free scan + quiz" },
+  { href: SCAN_URL, label: "Free scan" },
 ] as const;
 
 /**

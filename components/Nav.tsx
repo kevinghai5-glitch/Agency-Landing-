@@ -81,7 +81,7 @@ export default function Nav() {
               href={BOOKING_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden items-center whitespace-nowrap rounded-full bg-ink px-[18px] py-[11px] text-sm font-semibold text-bg transition-opacity hover:opacity-90 lg:inline-flex"
+              className="inline-flex items-center whitespace-nowrap rounded-full bg-ink px-[18px] py-[11px] text-sm font-semibold text-bg transition-opacity hover:opacity-90"
             >
               Book a demo
             </a>

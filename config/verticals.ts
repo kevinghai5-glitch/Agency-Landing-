@@ -1,29 +1,37 @@
 /**
- * Trade-typical numbers per vertical — the SINGLE source of truth for every
- * hedged dollar range on the results page AND the internal-leaks quiz.
+ * Trade-typical numbers per niche — the SINGLE source of truth for every
+ * hedged dollar range the scan produces.
  *
- * Keyed by the Google Places primary type of the scanned business (already
- * fetched in lib/places.ts). All values are deliberately ROUND, conservative
- * industry ballparks — never precise, and the copy that consumes them must
- * always hedge ("roughly", "typically", "at X-typical job values"). A
- * precise invented figure is banned sitewide.
+ * THE SCAN USES INDUSTRY TYPICALS ON PURPOSE. Nobody types a number into
+ * the scan: they pick their trade and answer six questions, and the page
+ * prices the leaks against what a business of that trade typically sees.
+ * Their REAL enquiry volume and job value go in on the Zoom call, where
+ * the Leak Calculator reruns the same arithmetic on their figures (see
+ * SOPs/Zoom SOP.pdf §5.3). That gap is deliberate — the scan shows the
+ * shape of the problem, the call prices it exactly.
+ *
+ * All values are ROUND, conservative ballparks — never precise — and the
+ * copy that consumes them always hedges ("roughly", "typically", "at
+ * roofing-typical job values"). A precise invented figure is banned
+ * sitewide.
  *
  * Fields:
  *   jobLo/jobHi     — rough value of ONE booked job.
- *   leadsLo/leadsHi — conservative monthly inbound-inquiry volume for a
- *                     typical single-location business of this trade. Feeds
- *                     the quiz math (lost jobs = leads × leak rate).
- *   revLo/revHi     — typical TOTAL monthly revenue band. Used only as the
- *                     believability cap on the quiz total (never rendered).
+ *   leadsLo/leadsHi — conservative monthly inbound-enquiry volume for a
+ *                     typical single-location business of this trade.
  *
- * When the vertical is unknown (no listing matched, or a type we don't
- * carry), fall back to GENERIC — a plain local-service profile.
+ * The scan works from ONE typical figure out of each band, not the band
+ * itself (see lib/quizMath.ts): volume × the leak's rate × job value. Only
+ * the rate varies, so the range stays explicable — compounding all three
+ * bands produced a $9k–$119k spread nobody would believe. The bands are
+ * still what those typicals are derived from, so widening one moves the
+ * middle where you'd expect.
  *
- * KEVIN'S TUNING SURFACE: adjust any number here; quiz + scorecard both
- * recompute from this table. The quiz's leak rates live in config/quiz.ts.
+ * KEVIN'S TUNING SURFACE: adjust any number here and the scan recomputes.
+ * The leak rates live in config/quiz.ts.
  */
 export interface Vertical {
-  /** Short human label — used by the quiz's trade picker. */
+  /** Short human label — the scan's trade picker shows these. */
   label: string;
   /** Reads inside copy as `at ${phrase}` — e.g. "at roofing-typical job values". */
   phrase: string;
@@ -31,247 +39,113 @@ export interface Vertical {
   jobHi: number;
   leadsLo: number;
   leadsHi: number;
-  revLo: number;
-  revHi: number;
 }
 
-const GENERIC: Vertical = {
-  label: "Other service business",
-  phrase: "typical service-business job values",
-  jobLo: 200,
-  jobHi: 800,
-  leadsLo: 20,
-  leadsHi: 50,
-  revLo: 15_000,
-  revHi: 60_000,
-};
-
-/** Google Places type → trade profile. Small on purpose; GENERIC covers the rest. */
-const VERTICALS: Record<string, Vertical> = {
-  dentist: {
-    label: "Dental practice",
-    phrase: "dental-typical job values",
-    jobLo: 300,
-    jobHi: 900,
-    leadsLo: 30,
-    leadsHi: 60,
-    revLo: 40_000,
-    revHi: 120_000,
-  },
-  doctor: {
-    label: "Medical practice",
-    phrase: "practice-typical job values",
-    jobLo: 200,
-    jobHi: 600,
-    leadsLo: 30,
-    leadsHi: 60,
-    revLo: 30_000,
-    revHi: 100_000,
-  },
-  physiotherapist: {
-    label: "Physio / rehab clinic",
-    phrase: "clinic-typical job values",
-    jobLo: 500,
-    jobHi: 1500,
-    leadsLo: 30,
-    leadsHi: 70,
-    revLo: 25_000,
-    revHi: 80_000,
-  },
-  veterinary_care: {
-    label: "Veterinary clinic",
-    phrase: "veterinary-typical job values",
-    jobLo: 200,
-    jobHi: 600,
-    leadsLo: 40,
-    leadsHi: 80,
-    revLo: 40_000,
-    revHi: 120_000,
-  },
-  roofing_contractor: {
+/**
+ * THE NICHE: home exterior and emergency service businesses, in the same
+ * order as the home page's "Built for" ticker (config/trades.ts).
+ */
+export const VERTICALS: Record<string, Vertical> = {
+  roofing: {
     label: "Roofing",
     phrase: "roofing-typical job values",
-    jobLo: 7000,
-    jobHi: 12000,
-    leadsLo: 10,
-    leadsHi: 25,
-    revLo: 60_000,
-    revHi: 250_000,
+    jobLo: 4_000, jobHi: 12_000, leadsLo: 25, leadsHi: 60,
   },
-  general_contractor: {
-    label: "General contracting",
-    phrase: "contracting-typical job values",
-    jobLo: 4000,
-    jobHi: 12000,
-    leadsLo: 8,
-    leadsHi: 20,
-    revLo: 50_000,
-    revHi: 200_000,
+  pest_control: {
+    label: "Pest control",
+    phrase: "pest-control-typical job values",
+    jobLo: 250, jobHi: 700, leadsLo: 60, leadsHi: 150,
   },
-  plumber: {
+  water_restoration: {
+    label: "Water restoration",
+    phrase: "restoration-typical job values",
+    jobLo: 3_000, jobHi: 9_000, leadsLo: 20, leadsHi: 50,
+  },
+  garage_door: {
+    label: "Garage door repair",
+    phrase: "garage-door-typical job values",
+    jobLo: 300, jobHi: 1_200, leadsLo: 40, leadsHi: 90,
+  },
+  siding: {
+    label: "Siding",
+    phrase: "siding-typical job values",
+    jobLo: 6_000, jobHi: 16_000, leadsLo: 15, leadsHi: 40,
+  },
+  gutters: {
+    label: "Gutters",
+    phrase: "gutter-typical job values",
+    jobLo: 800, jobHi: 2_500, leadsLo: 30, leadsHi: 70,
+  },
+  windows_doors: {
+    label: "Windows & doors",
+    phrase: "window-and-door-typical job values",
+    jobLo: 3_000, jobHi: 10_000, leadsLo: 20, leadsHi: 50,
+  },
+  fencing: {
+    label: "Fencing",
+    phrase: "fencing-typical job values",
+    jobLo: 2_500, jobHi: 7_000, leadsLo: 25, leadsHi: 60,
+  },
+  concrete: {
+    label: "Concrete & masonry",
+    phrase: "concrete-typical job values",
+    jobLo: 3_000, jobHi: 9_000, leadsLo: 20, leadsHi: 45,
+  },
+  pressure_washing: {
+    label: "Pressure washing",
+    phrase: "pressure-washing-typical job values",
+    jobLo: 300, jobHi: 900, leadsLo: 40, leadsHi: 100,
+  },
+  tree_service: {
+    label: "Tree service",
+    phrase: "tree-service-typical job values",
+    jobLo: 800, jobHi: 3_000, leadsLo: 30, leadsHi: 70,
+  },
+  fire_restoration: {
+    label: "Fire & smoke restoration",
+    phrase: "restoration-typical job values",
+    jobLo: 5_000, jobHi: 20_000, leadsLo: 10, leadsHi: 30,
+  },
+  mold: {
+    label: "Mold remediation",
+    phrase: "remediation-typical job values",
+    jobLo: 2_000, jobHi: 6_000, leadsLo: 20, leadsHi: 50,
+  },
+  plumbing: {
     label: "Plumbing",
     phrase: "plumbing-typical job values",
-    jobLo: 250,
-    jobHi: 800,
-    leadsLo: 40,
-    leadsHi: 100,
-    revLo: 30_000,
-    revHi: 120_000,
+    jobLo: 350, jobHi: 1_500, leadsLo: 60, leadsHi: 140,
   },
-  electrician: {
-    label: "Electrical",
-    phrase: "electrical-typical job values",
-    jobLo: 300,
-    jobHi: 900,
-    leadsLo: 30,
-    leadsHi: 70,
-    revLo: 25_000,
-    revHi: 100_000,
-  },
-  hvac_contractor: {
+  hvac: {
     label: "HVAC",
     phrase: "HVAC-typical job values",
-    jobLo: 400,
-    jobHi: 1200,
-    leadsLo: 30,
-    leadsHi: 80,
-    revLo: 40_000,
-    revHi: 150_000,
+    jobLo: 500, jobHi: 6_000, leadsLo: 50, leadsHi: 120,
   },
-  painter: {
-    label: "Painting",
-    phrase: "painting-typical job values",
-    jobLo: 1500,
-    jobHi: 4000,
-    leadsLo: 10,
-    leadsHi: 25,
-    revLo: 20_000,
-    revHi: 80_000,
+  electrical: {
+    label: "Electrical",
+    phrase: "electrical-typical job values",
+    jobLo: 300, jobHi: 1_500, leadsLo: 50, leadsHi: 120,
   },
   locksmith: {
     label: "Locksmith",
     phrase: "locksmith-typical job values",
-    jobLo: 150,
-    jobHi: 400,
-    leadsLo: 40,
-    leadsHi: 100,
-    revLo: 15_000,
-    revHi: 50_000,
-  },
-  moving_company: {
-    label: "Moving",
-    phrase: "moving-typical job values",
-    jobLo: 800,
-    jobHi: 2500,
-    leadsLo: 30,
-    leadsHi: 80,
-    revLo: 30_000,
-    revHi: 120_000,
-  },
-  car_repair: {
-    label: "Auto repair",
-    phrase: "auto-repair-typical job values",
-    jobLo: 300,
-    jobHi: 900,
-    leadsLo: 40,
-    leadsHi: 90,
-    revLo: 30_000,
-    revHi: 100_000,
-  },
-  lawyer: {
-    label: "Law firm",
-    phrase: "legal-typical matter values",
-    jobLo: 1500,
-    jobHi: 5000,
-    leadsLo: 15,
-    leadsHi: 40,
-    revLo: 30_000,
-    revHi: 150_000,
-  },
-  real_estate_agency: {
-    label: "Real estate",
-    phrase: "real-estate-typical commission values",
-    jobLo: 5000,
-    jobHi: 12000,
-    leadsLo: 15,
-    leadsHi: 40,
-    revLo: 30_000,
-    revHi: 150_000,
-  },
-  insurance_agency: {
-    label: "Insurance",
-    phrase: "insurance-typical policy values",
-    jobLo: 500,
-    jobHi: 1500,
-    leadsLo: 20,
-    leadsHi: 50,
-    revLo: 20_000,
-    revHi: 80_000,
-  },
-  beauty_salon: {
-    label: "Salon / hair",
-    phrase: "salon-typical visit values",
-    jobLo: 60,
-    jobHi: 200,
-    leadsLo: 40,
-    leadsHi: 90,
-    revLo: 10_000,
-    revHi: 40_000,
-  },
-  hair_care: {
-    label: "Salon / hair",
-    phrase: "salon-typical visit values",
-    jobLo: 60,
-    jobHi: 200,
-    leadsLo: 40,
-    leadsHi: 90,
-    revLo: 10_000,
-    revHi: 40_000,
-  },
-  spa: {
-    label: "Spa",
-    phrase: "spa-typical visit values",
-    jobLo: 100,
-    jobHi: 300,
-    leadsLo: 30,
-    leadsHi: 70,
-    revLo: 15_000,
-    revHi: 60_000,
-  },
-  gym: {
-    label: "Gym / fitness",
-    phrase: "membership-typical values",
-    jobLo: 300,
-    jobHi: 900,
-    leadsLo: 30,
-    leadsHi: 80,
-    revLo: 15_000,
-    revHi: 60_000,
+    jobLo: 150, jobHi: 500, leadsLo: 60, leadsHi: 150,
   },
 };
 
-export function getVertical(category?: string): Vertical {
-  if (!category) return GENERIC;
-  return VERTICALS[category] ?? GENERIC;
-}
+/** Anything in the niche we don't carry a profile for. */
+export const GENERIC: Vertical = {
+  label: "Another home service",
+  phrase: "typical home-service job values",
+  jobLo: 500, jobHi: 2_500, leadsLo: 30, leadsHi: 70,
+};
 
-/** True when the scan's Places category maps to a real trade profile —
- *  the quiz skips its trade-picker question in that case. */
-export function isKnownVertical(category?: string): boolean {
-  return Boolean(category && VERTICALS[category]);
-}
-
-/**
- * Choices for the quiz's trade picker (asked only when the scan couldn't
- * identify the vertical). De-duplicated by label (salon/hair share a
- * profile); GENERIC is always the last option (empty key → getVertical
- * falls back to the generic profile).
- */
+/** The scan's trade picker, in ticker order, with the catch-all last. */
 export const TRADE_CHOICES: Array<{ key: string; label: string }> = [
-  ...Object.entries(VERTICALS)
-    .filter(
-      ([, v], i, all) => all.findIndex(([, w]) => w.label === v.label) === i,
-    )
-    .map(([key, v]) => ({ key, label: v.label })),
+  ...Object.entries(VERTICALS).map(([key, v]) => ({ key, label: v.label })),
   { key: "", label: GENERIC.label },
 ];
+
+export function verticalFor(key: string | undefined | null): Vertical {
+  return (key && VERTICALS[key]) || GENERIC;
+}

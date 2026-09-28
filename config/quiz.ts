@@ -22,17 +22,23 @@
  *    close to half of unclosed quotes never get one at all.
  *
  * RATES: each severity maps to a [LOW, HIGH] estimate of the FRACTION OF
- * TOTAL MONTHLY INQUIRIES lost to that leak. Channel mix (what share of
+ * TOTAL MONTHLY ENQUIRIES lost to that leak. Channel mix (what share of
  * leads are calls vs forms vs bookings) is folded into the rate — that
- * keeps the math one multiplication: leads × rate = jobs lost. The numbers
- * are deliberately conservative: better to undershoot and be believed.
- * Severity 0 is best practice = no loss. The DATABASE question is a stock,
- * not a flow — its "rates" are recoverable JOBS per month, not a fraction
- * (jobsDirect: true).
+ * keeps the math one multiplication: enquiries × rate = jobs lost. The
+ * numbers are deliberately conservative: better to undershoot and be
+ * believed. Severity 0 is best practice = no loss.
  *
  * "Don't know / don't track" options are FINDINGS, not nulls: they carry
  * `untracked: true`, count at the second-worst severity (2), and render
  * with an assumption label plus the you're-not-measuring-this line.
+ *
+ * ⚠️ QUESTION SIX IS NOT THE PAST-CUSTOMERS QUESTION (Zoom SOP p.16).
+ * Six is THIS year's enquiries going cold — someone who contacted them
+ * recently and drifted — and it prices the Lead Nurture gap, which is in
+ * every build. Past customers and old quotes is a SCOPE question asked
+ * once on the call (§7.1); it decides whether Database Reactivation gets
+ * built at all. Asking it here too would run the same answer through the
+ * arithmetic twice and print a duplicate row.
  */
 
 export type Severity = 0 | 1 | 2 | 3;
@@ -45,15 +51,15 @@ export interface QuizOption {
 
 export interface QuizQuestion {
   id: string;
+  /** Two or three words for the scan's step rail. */
+  short: string;
   /** The system we build for this leak — the walkthrough's answer→fix map. */
   system: string;
   question: string;
   /** Ordered best-practice → worst. */
   options: QuizOption[];
-  /** [lo, hi] loss per severity 1–3 (fraction of monthly inquiries, or jobs
-   *  per month when jobsDirect). */
+  /** [lo, hi] loss per severity 1–3, as a fraction of monthly enquiries. */
   rates: Record<1 | 2 | 3, [number, number]>;
-  jobsDirect?: boolean;
   /** Their answer restated as fact, per severity. */
   restate: Partial<Record<1 | 2 | 3, string>>;
   restateUntracked?: string;
@@ -71,11 +77,13 @@ export interface QuizQuestion {
 export const QUIZ_QUESTIONS: QuizQuestion[] = [
   {
     id: "after-hours",
+    short: "After hours",
     system: "24/7 instant lead response",
-    question: "A lead calls or messages at 8pm. What happens?",
+    question:
+      "Someone fills out your form or calls at 8pm on a Tuesday. What happens between then and the next morning?",
     options: [
-      { label: "Someone — or something — responds within minutes", severity: 0 },
-      { label: "They get voicemail and we call back next morning", severity: 1 },
+      { label: "Something answers them within minutes", severity: 0 },
+      { label: "They get voicemail, we call back next morning", severity: 1 },
       { label: "Nothing until someone checks", severity: 2 },
       { label: "Honestly not sure", severity: 2, untracked: true },
     ],
@@ -95,16 +103,18 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
   },
   {
     id: "missed-calls",
+    short: "Missed calls",
     system: "missed-call text-back",
-    question: "A call gets missed during a busy day. Then what?",
+    question:
+      "During a busy day a call comes in and nobody can grab it. Does anything happen automatically, or is it on someone to call back?",
     options: [
-      { label: "They instantly get a text back", severity: 0 },
-      { label: "We call back when we can", severity: 1 },
+      { label: "They get a text back automatically", severity: 0 },
+      { label: "Someone calls back when they're free", severity: 1 },
       {
         label: "They hit voicemail and we hope they leave a message",
         severity: 2,
       },
-      { label: "Don't know how many we even miss", severity: 2, untracked: true },
+      { label: "No idea how many we miss", severity: 2, untracked: true },
     ],
     rates: { 1: [0.015, 0.03], 2: [0.04, 0.07], 3: [0.04, 0.07] },
     restate: {
@@ -122,21 +132,22 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
   },
   {
     id: "speed-to-lead",
+    short: "Response speed",
     system: "instant form-fill response",
     question:
-      "Someone fills out your website form. How fast does a human or system respond?",
+      "An enquiry comes in during the day. Realistically, how long before someone gets back to them?",
     options: [
-      { label: "Under 5 minutes", severity: 0 },
+      { label: "Under five minutes", severity: 0 },
       { label: "Within a few hours", severity: 1 },
-      { label: "Within a day or two", severity: 2 },
-      { label: "We don't track this", severity: 2, untracked: true },
+      { label: "Later that day, or the next", severity: 2 },
+      { label: "We don't track it", severity: 2, untracked: true },
     ],
     rates: { 1: [0.01, 0.025], 2: [0.03, 0.06], 3: [0.03, 0.06] },
     restate: {
-      1: "You said form fills get a response within a few hours.",
-      2: "You said form fills wait a day or two.",
+      1: "You said daytime enquiries wait a few hours for a reply.",
+      2: "You said daytime enquiries wait until later, or the next day.",
     },
-    restateUntracked: "You're not tracking how fast form fills get answered.",
+    restateUntracked: "You're not tracking how fast enquiries get answered.",
     mechanism:
       "A form fill is someone ready to talk right now — by tomorrow they've usually talked to someone else.",
     clean: "Form fills get answered inside five minutes — that's how it should work.",
@@ -147,14 +158,13 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
   },
   {
     id: "quote-follow-up",
+    short: "Quote follow-up",
     system: "automated quote follow-up",
-    question: "You send a quote and hear nothing. What happens next?",
+    question:
+      "You send a quote and they go quiet. Does anything chase them, or is it on whoever remembers?",
     options: [
-      {
-        label: "Automatic + personal follow-up over the next days",
-        severity: 0,
-      },
-      { label: "One follow-up if we remember", severity: 1 },
+      { label: "An automatic sequence chases them", severity: 0 },
+      { label: "One follow-up, if someone remembers", severity: 1 },
       { label: "Usually nothing", severity: 2 },
       { label: "Nothing — we move on", severity: 3 },
     ],
@@ -173,16 +183,15 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
   },
   {
     id: "no-shows",
+    short: "No-shows",
     system: "booking reminders + no-show recovery",
-    question: "Someone books and doesn't show. What happens?",
+    question:
+      "Someone books and doesn't turn up. Does anything go out before to remind them, or after to get them rebooked?",
     options: [
-      {
-        label: "Automated reminders before + a recovery text after",
-        severity: 0,
-      },
+      { label: "Reminders before, a rebooking text after", severity: 0 },
       { label: "We call if we notice", severity: 1 },
       { label: "Nothing", severity: 2 },
-      { label: "Don't track no-shows", severity: 2, untracked: true },
+      { label: "We don't track no-shows", severity: 2, untracked: true },
     ],
     rates: { 1: [0.01, 0.02], 2: [0.025, 0.05], 3: [0.025, 0.05] },
     restate: {
@@ -199,28 +208,34 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     after: "Every booking confirmed, reminded, and recovered",
   },
   {
-    id: "database",
-    system: "database reactivation",
+    id: "went-cold",
+    short: "Went cold",
+    system: "60-day lead nurture",
     question:
-      "Past customers and old quotes from last year — does anyone ever contact them again?",
+      "Someone gets in touch, you speak, and they don't book — not a no, just nothing. A month later, has anything gone back out to them?",
     options: [
-      { label: "Systematic re-engagement", severity: 0 },
-      { label: "Occasionally, manually", severity: 1 },
-      { label: "Never", severity: 2 },
+      { label: "They're on a nurture sequence for weeks after", severity: 0 },
+      { label: "Sometimes, if someone thinks of it", severity: 1 },
+      { label: "No — that one's finished", severity: 2 },
+      {
+        label: "Not sure we'd even know who they were",
+        severity: 2,
+        untracked: true,
+      },
     ],
-    // Stock, not flow: recoverable JOBS per month from the existing list.
-    jobsDirect: true,
-    rates: { 1: [0.5, 1], 2: [1, 2], 3: [1, 2] },
+    rates: { 1: [0.015, 0.03], 2: [0.035, 0.07], 3: [0.035, 0.07] },
     restate: {
-      1: "You said past customers hear from you occasionally, when someone gets to it.",
-      2: "You said past customers and old quotes never hear from you again.",
+      1: "You said enquiries that go cold hear from you if someone thinks of it.",
+      2: "You said an enquiry that goes cold is finished.",
     },
+    restateUntracked: "You said you couldn't list the enquiries that went cold.",
     mechanism:
-      "People who already paid you are the easiest booking you'll ever get — if anyone asks.",
-    clean: "You're re-engaging your list on a system — most businesses aren't.",
-    beforeMild: "Old customers hear from you when someone remembers",
-    beforeBad: "Past customers never hear from you again",
-    after: "Your past customers hear from you on a schedule",
+      "Roof and restoration jobs run long — a March enquiry is often a September job, for whoever stayed in touch.",
+    clean: "Cold enquiries stay on a sequence — most businesses drop them.",
+    beforeMild: "Cold enquiries hear from you if someone remembers",
+    beforeBad: "An enquiry that goes cold is finished",
+    beforeUntracked: "Nobody could name the enquiries that went cold",
+    after: "Every cold enquiry nurtured for sixty days",
   },
 ];
 
@@ -228,10 +243,13 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
 export const UNTRACKED_LINE =
   "You're not measuring this — untracked leaks are usually the biggest ones.";
 
-/** Believability caps (see lib/quizMath.ts). Total low end must stay under
- *  CAP_LO_SHARE of typical monthly revenue for the trade; total high end
- *  under CAP_HI_SHARE. When either trips, ALL ranges compress together and
- *  the copy adds "conservatively" framing — better to undershoot and be
- *  believed. */
+/**
+ * Believability caps (see lib/quizMath.ts). Booked revenue for the trade
+ * is estimated from its own profile — enquiries × CLOSE_RATE × job value —
+ * and the total loss may not exceed CAP_LO_SHARE / CAP_HI_SHARE of it.
+ * When either trips, ALL ranges compress together and the copy adds
+ * "conservatively" framing: better to undershoot and be believed.
+ */
+export const CLOSE_RATE = 0.3;
 export const CAP_LO_SHARE = 0.3;
-export const CAP_HI_SHARE = 0.5;
+export const CAP_HI_SHARE = 0.55;

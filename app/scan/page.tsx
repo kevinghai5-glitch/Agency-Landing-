@@ -1,72 +1,49 @@
 import type { Metadata } from "next";
 import { BRAND_NAME } from "@/config/brand";
-import { ScanProvider } from "@/components/ScanContext";
-import PageBody from "@/components/PageBody";
-import Hero from "@/components/Hero";
-import Faq from "@/components/Faq";
-import BookCall from "@/components/BookCall";
+import ScanStepper from "@/components/scan/ScanStepper";
 
 export const metadata: Metadata = {
-  title: `Free scan + quiz — ${BRAND_NAME}`,
+  title: `Free scan — ${BRAND_NAME}`,
   description:
-    "A free 30-second scan of your real site data, then six questions on what happens after a lead reaches you. See where enquiries leak away — no signup to see your results.",
+    "Six questions about what happens after someone contacts your business, priced against what your trade typically loses. No signup, nothing sent anywhere.",
 };
 
 /**
- * /scan — the free scan + internal-leaks quiz. This WAS the home page; it
- * moved here when the VSL landing page took the root (see app/page.tsx).
- * Nothing about the flow changed — outreach that should start with the
- * scan now links to SCAN_URL instead of the root.
+ * /scan — the free scan. Six questions from the Zoom playbook (§5.4) and
+ * a priced result, and nothing else on the page.
  *
- * It has TWO MODES (see components/PageBody):
+ * WHAT IT IS NOT, since it used to be: there is no website field and no
+ * business-name field. The instant website scan (speed, reviews, booking
+ * link, tap-to-call) is gone from the funnel — those four measured values
+ * are read out on the call from Kevin's dashboard instead, where a number
+ * can be checked before it is said.
  *
- * PITCH (nobody has scanned yet) — deliberately just the hero: the
- * question, one line, the two-field form, centred, then the footer.
- * Nothing else. (How-it-works, the quiz teaser, the FAQ and the closing
- * CTA used to sit under it; they were cut so the page is one thing.)
- *
- * REPORT (a scan completed) — the page becomes a document about THEIR
- * business, on plain paper: the results, then what still stands between
- * them and booking — the remaining objections → one door.
- *
- * The hero is in both modes: pre-scan it's the headline + form, post-scan it
- * becomes the identity header + the full results (scorecard → recurrence →
- * internal-leaks quiz).
+ * INDUSTRY TYPICALS, ON PURPOSE. Nothing is typed in: the visitor picks a
+ * trade and answers six questions, and the page prices the leaks against
+ * what that trade typically sees (config/verticals.ts). Their own enquiry
+ * volume and job value go in on the call, where the Leak Calculator reruns
+ * the same arithmetic on their figures. The result copy says so plainly —
+ * that gap IS the reason to book.
  *
  * COPY RULES — banned on this page:
  *   • Lead-gen language: "get more leads", "generate leads", "grow your
  *     traffic", "get found online".
- *   • Precise invented dollar figures. The RESULTS sections may show dollar
- *     RANGES only — always hedged ("roughly", "at X-typical job values"),
- *     always derived from config/verticals.ts, never a specific number
- *     presented as THEIR number. Static pitch sections stay dollar-free.
- *   • Service pricing / offer copy, hype vocabulary ("skyrocket", "secret"),
- *     and the word "guaranteed" (pricing lives on the call, never here).
- *   • "audit report" as the product noun, and "website optimization" — the
- *     paid product is a done-for-you SYSTEM build + monthly management,
- *     reached through "the 15-minute walkthrough".
- *   • Any promise of an emailed/delivered report — results render on screen,
- *     immediately, and that IS the free artifact.
+ *   • Precise invented dollar figures. Ranges only, always hedged
+ *     ("roughly", "at roofing-typical job values"), always derived from
+ *     config/verticals.ts, never a specific number presented as THEIRS.
+ *   • Service pricing / offer copy, hype vocabulary ("skyrocket",
+ *     "secret"), and the word "guaranteed" — pricing lives on the call.
+ *   • Any promise of an emailed or delivered report: the result renders on
+ *     screen, immediately, and that IS the free artifact.
+ *
+ * ⚠️ A2P: zero forms and zero inputs here — every control is a button.
+ * The site-wide attestation depends on no phone or consent field existing
+ * on any page carrying the chat widget.
  */
 export default function Page() {
   return (
-    <ScanProvider>
-      <main>
-        {/* Both modes: headline+form, or identity header + results. */}
-        <Hero />
-
-        <PageBody
-          pitch={null}
-          report={
-            <>
-              {/* Only the objections that still block a booking. */}
-              <Faq mode="report" />
-              {/* The ONE action on the post-scan page. */}
-              <BookCall />
-            </>
-          }
-        />
-      </main>
-    </ScanProvider>
+    <main>
+      <ScanStepper />
+    </main>
   );
 }
