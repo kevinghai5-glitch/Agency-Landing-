@@ -83,11 +83,18 @@ export const BUSINESS_PHONE_TEL = `tel:${BUSINESS_PHONE.replace(/[^\d+]/g, "")}`
  * The real inbox — a plain constant, no env var (same reasoning as the
  * founder photo: it isn't a secret and it isn't environment-specific).
  *
+ * ⚠️ The MAILBOX DOMAIN IS NOT THE SITE'S DOMAIN, on purpose: the site is
+ * served from reclaimedhq.net, the mail lives at reclaimed-hq.com. Don't
+ * "fix" one to match the other. Carrier A2P review looks for a working
+ * business email on the site, so this address must stay one that is
+ * actually monitored and must match the one on the brand registration.
+ *
  * Consumed by:
  *   - components/Footer.tsx        (mailto link + visible address)
  *   - app/privacy/page.tsx         (Contact section)
+ *   - app/contact/page.tsx         (via CONTACT_MAILTO)
  */
-export const CONTACT_EMAIL = "kevin@reclaimedhq.net";
+export const CONTACT_EMAIL = "kevin@reclaimed-hq.com";
 
 /** Pre-fills the subject so a click opens a ready-to-send draft. */
 export const CONTACT_MAILTO = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
