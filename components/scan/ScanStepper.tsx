@@ -5,9 +5,11 @@ import Link from "next/link";
 import { QUIZ_QUESTIONS } from "@/config/quiz";
 import { TRADE_CHOICES, verticalFor } from "@/config/verticals";
 import { buildQuizOutcome, typicalsFor, usd } from "@/lib/quizMath";
+import { analytics } from "@/lib/analytics";
 import { WHAT_WE_DO_URL } from "@/config/brand";
 import BookingButton from "@/components/landing/BookingButton";
 import { cn } from "@/lib/utils";
+import { useEffect, useRef } from "react";
 
 /**
  * THE SCAN — the whole of /scan.
@@ -49,11 +51,28 @@ export default function ScanStepper() {
   );
 
   const answer = useCallback((id: string, index: number) => {
+    const q = QUIZ_QUESTIONS.findIndex((x) => x.id === id);
+    analytics.scanStep(q + 1, id, index);
     setAnswers((a) => ({ ...a, [id]: index }));
     setStep((s) => s + 1);
   }, []);
 
+  // The finished scan, reported once — not on every re-render, and not
+  // again if they go back and change an answer.
+  const reported = useRef(false);
+  useEffect(() => {
+    if (!outcome || reported.current) return;
+    reported.current = true;
+    analytics.scanComplete(
+      trade ?? "",
+      outcome.totalLo,
+      outcome.totalHi,
+      outcome.leaks.length,
+    );
+  }, [outcome, trade]);
+
   const reset = () => {
+    reported.current = false;
     setStep(0);
     setTrade(null);
     setAnswers({});
@@ -76,6 +95,7 @@ export default function ScanStepper() {
             <TradeStep
               picked={trade}
               onPick={(k) => {
+                analytics.scanStart(k);
                 setTrade(k);
                 setStep(1);
               }}

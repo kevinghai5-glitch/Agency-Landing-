@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
 import Script from "next/script";
+import { GoogleAnalytics } from "@next/third-parties/google";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import { AuroraGround } from "@/components/ui/aurora-ground";
@@ -9,6 +10,8 @@ import {
   BOOKING_URL_IS_PLACEHOLDER,
   GHL_CHAT_WIDGET_ID,
 } from "@/config/brand";
+import { GA_ID } from "@/lib/analytics";
+import ChatWidgetEvents from "@/components/ChatWidgetEvents";
 import "./globals.css";
 
 // Loud, unmissable flag: a placeholder booking link must never ship silently.
@@ -96,6 +99,18 @@ export default function RootLayout({
           data-widget-id={GHL_CHAT_WIDGET_ID}
           strategy="lazyOnload"
         />
+
+        {/* Google Analytics 4. The ID lives in NEXT_PUBLIC_GA_ID so it can
+            be swapped without a code change, and so local dev and preview
+            builds — where it is unset — send nothing at all. Page views
+            across client-side navigation are handled for us; the six
+            events that matter are in lib/analytics.ts. */}
+        {GA_ID && (
+          <>
+            <GoogleAnalytics gaId={GA_ID} />
+            <ChatWidgetEvents />
+          </>
+        )}
       </body>
     </html>
   );

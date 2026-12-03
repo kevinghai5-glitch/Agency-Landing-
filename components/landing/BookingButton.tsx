@@ -1,4 +1,8 @@
+"use client";
+
+import { usePathname } from "next/navigation";
 import { BOOKING_URL } from "@/config/brand";
+import { analytics, gaClientId } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 
 /**
@@ -30,6 +34,8 @@ export default function BookingButton({
   className?: string;
   variant?: "gold" | "white" | "ink";
 }) {
+  const pathname = usePathname();
+
   if (!BOOKING_URL) {
     // Env not set yet (local dev). Honest and obvious rather than a dead
     // button — the same placeholder pattern used sitewide.
@@ -49,6 +55,23 @@ export default function BookingButton({
       href={BOOKING_URL}
       target="_blank"
       rel="noopener noreferrer"
+      // The ONE conversion on the site, and it leaves for GoHighLevel —
+      // so it has to be recorded on the way out. The GA client id rides
+      // along as a query param, which is what lets a booking in GHL be
+      // matched back to the visit that produced it.
+      onClick={(e) => {
+        analytics.bookingClick(pathname);
+        const cid = gaClientId();
+        if (cid) {
+          try {
+            const url = new URL(BOOKING_URL);
+            url.searchParams.set("ga_cid", cid);
+            e.currentTarget.href = url.toString();
+          } catch {
+            /* a malformed BOOKING_URL just goes through untouched */
+          }
+        }
+      }}
       className={cn("pill", VARIANT[variant], className)}
     >
       {label}

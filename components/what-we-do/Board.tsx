@@ -7,6 +7,7 @@ import { SectionHead } from "@/components/ui/section-head";
 import WorkflowCard from "./WorkflowCard";
 import DemoDialog from "./DemoDialog";
 import SwipeRow from "@/components/ui/swipe-row";
+import { analytics } from "@/lib/analytics";
 
 /**
  * 02 · WHAT GETS INSTALLED and 03 · THE MAP share one piece of state —
@@ -28,15 +29,20 @@ export default function Board() {
   const [originId, setOriginId] = useState<string | null>(null);
 
   const openFromCard = useCallback((id: string) => {
+    analytics.demoOpen(id, "card");
     setOriginId(id);
     setOpenId(id);
   }, []);
   const openFromMap = useCallback((id: string) => {
+    analytics.demoOpen(id, "map");
     setOriginId(null);
     setOpenId(id);
   }, []);
   // A hand-off swaps the workflow but keeps the origin card.
-  const swap = useCallback((id: string) => setOpenId(id), []);
+  const swap = useCallback((id: string) => {
+    analytics.demoOpen(id, "handoff");
+    setOpenId(id);
+  }, []);
   const close = useCallback(() => setOpenId(null), []);
 
   const renderCard = (w: Workflow) => (
