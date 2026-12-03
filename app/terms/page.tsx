@@ -69,10 +69,11 @@ export default function TermsPage() {
 
           <Section title="The free scan and any figures it produces">
             <p>
-              The instant scan on this site uses publicly available
-              information about the website address you enter — including
-              public page data and public business listing data. It is
-              provided free and as a convenience.
+              The free scan on this site asks six multiple-choice questions
+              and works out a figure from published industry averages for the
+              trade you pick. It runs entirely in your browser, is provided
+              free and as a convenience, and tells you nothing about your own
+              business that you did not put in.
             </p>
             <p>
               Every figure produced by the scan, by the questions that follow

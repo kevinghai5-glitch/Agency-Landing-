@@ -156,7 +156,7 @@ export const VSL_EMBED_URL = "";
 
 /** Shown as the "last updated" date on /terms and /privacy. Bump when the
  *  substance of either page changes. */
-export const LEGAL_LAST_UPDATED = "2 August 2026";
+export const LEGAL_LAST_UPDATED = "3 December 2026";
 
 /**
  * GoHighLevel chat widget id. A PUBLIC embed identifier (it ships in the

@@ -27,6 +27,10 @@ export const metadata: Metadata = {
  *   - STOP to unsubscribe / HELP for help
  *   - mobile numbers are never sold, rented or shared with third parties
  *     for marketing purposes  ← required near-verbatim by carriers
+ *
+ * The "Analytics and cookies" section must stay in step with what
+ * lib/analytics.ts actually sends. If an event there starts carrying
+ * anything new, say so here too.
  */
 export default function PrivacyPage() {
   return (
@@ -60,33 +64,31 @@ export default function PrivacyPage() {
               <li>Your name and business name.</li>
               <li>Your email address.</li>
               <li>Your phone number, where you provide it.</li>
-              <li>Your website address.</li>
+              <li>Your website address, where you give it to us.</li>
               <li>
-                Publicly available business data about the website you enter —
-                its public page content, its public mobile page speed, and its
-                public business listing information such as review count and
-                rating.
+                Basic analytics about your visit to this site — pages viewed,
+                approximate location by city, device and browser type, the
+                site or search that sent you here, and which links you click.
               </li>
             </ul>
           </Section>
 
           <Section title="How we collect it">
             <ul className="list-disc pl-5 flex flex-col gap-2">
+              <li>The chat widget on this site.</li>
               <li>
-                The scan form on this site, which asks only for a business
-                name and a website address.
+                Information you give us directly by phone, by email, or on
+                the booking form when you book a demo.
               </li>
-              <li>The chat widget on our landing page.</li>
-              <li>
-                Information you give us directly by phone, by email, or on a
-                booking form or call.
-              </li>
+              <li>Analytics cookies, described further down this page.</li>
             </ul>
             <p>
-              The instant scan itself only looks at public information about
-              the website address you type in. It does not access private or
-              account data, and nothing is scraped beyond a single read of
-              that site&rsquo;s public homepage.
+              There is no form anywhere on this site. The free scan asks six
+              multiple-choice questions and does the arithmetic in your own
+              browser: your answers are never sent to us and are not stored
+              anywhere, so closing the tab discards them. We see only
+              anonymous totals — which trade was picked, how far visitors
+              get, and a broad band for the result.
             </p>
           </Section>
 
@@ -135,6 +137,35 @@ export default function PrivacyPage() {
             </ul>
           </Section>
 
+          <Section title="Analytics and cookies">
+            <p>
+              We use Google Analytics to understand how visitors find and
+              move through this site — pages viewed, approximate location by
+              city, device and browser type, and which links are clicked.
+              This is collected through cookies set by Google.
+            </p>
+            <p>
+              We do not use it to identify you personally, and we do not sell
+              it or share it for advertising. Your name, email address and
+              phone number are never sent to Google Analytics. Figures from
+              the free scan are reported to us only as broad bands, never as
+              the numbers you saw.
+            </p>
+            <p>
+              You can opt out by installing Google&rsquo;s browser add-on at{" "}
+              <a
+                href="https://tools.google.com/dlpage/gaoptout"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-accent hover:underline"
+              >
+                tools.google.com/dlpage/gaoptout
+              </a>
+              , or by blocking cookies in your browser settings. The site
+              works exactly the same either way.
+            </p>
+          </Section>
+
           <Section title="Service providers we use">
             <p>
               We use a small number of third-party providers to run the
@@ -153,8 +184,8 @@ export default function PrivacyPage() {
                 payment card details ourselves.
               </li>
               <li>
-                Public data providers used by the scan, which receive the
-                website address being scanned.
+                Google Analytics, which receives the anonymous usage data
+                described above.
               </li>
             </ul>
             <p>
@@ -165,8 +196,10 @@ export default function PrivacyPage() {
 
           <Section title="How long we keep it">
             <p>
-              Scan inputs and results are kept only as long as needed to show
-              you your results and to follow up on an enquiry. Contact details
+              Scan answers are never stored, because they never leave your
+              browser. Analytics data is held by Google for a limited period
+              set in our Google Analytics settings — no longer than
+              14 months — after which it is deleted automatically. Contact details
               for enquiries that do not become clients are kept for up to
               24 months, then deleted. Client records are kept for the duration
               of the engagement and afterwards only as long as required for
