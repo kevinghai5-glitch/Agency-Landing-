@@ -295,6 +295,19 @@ html.demo-open {
   }
 }
 
+/* The RH mark in the nav (components/Nav.tsx). public/img/mark.png is a
+   transparent cut-out of the logo; used as a mask its alpha becomes the
+   shape and `currentColor` fills it, so one asset serves both themes. */
+.brand-mark {
+  display: block;
+  width: 33px;
+  height: 24px;
+  flex: none;
+  background: currentColor;
+  -webkit-mask: url("/img/mark.png") no-repeat center / contain;
+  mask: url("/img/mark.png") no-repeat center / contain;
+}
+
 /* A scroll row with no visible bar — the swipe rows (components/ui/
    swipe-row.tsx) show position with dots instead. */
 .no-scrollbar {

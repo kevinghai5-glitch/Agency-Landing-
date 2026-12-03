@@ -4,7 +4,30 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useState } from "react";
 import { BOOKING_URL, BRAND_NAME, HOME_URL, NAV_LINKS } from "@/config/brand";
+import { analytics, gaClientId } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
+
+/** The nav's own booking links record the conversion and hand the GA
+ *  client id to GoHighLevel, the same as BookingButton does. */
+function bookingProps(from: string) {
+  return {
+    href: BOOKING_URL,
+    target: "_blank" as const,
+    rel: "noopener noreferrer",
+    onClick: (e: React.MouseEvent<HTMLAnchorElement>) => {
+      analytics.bookingClick(from);
+      const cid = gaClientId();
+      if (!cid) return;
+      try {
+        const url = new URL(BOOKING_URL);
+        url.searchParams.set("ga_cid", cid);
+        e.currentTarget.href = url.toString();
+      } catch {
+        /* a malformed BOOKING_URL just goes through untouched */
+      }
+    },
+  };
+}
 
 /**
  * Site nav — the four pages (config/brand.ts NAV_LINKS), on every page from
@@ -50,8 +73,13 @@ export default function Nav() {
       >
         <Link
           href={HOME_URL}
-          className="text-ink text-xl font-bold tracking-[-0.02em]"
+          className="flex items-center gap-2.5 text-ink text-xl font-bold tracking-[-0.02em]"
         >
+          {/* The RH mark. Painted with a CSS mask rather than shown as an
+              image, so it takes the current text colour — black on the
+              cream page, cream in dark mode — instead of being a black
+              shape that disappears when the theme flips. */}
+          <span aria-hidden="true" className="brand-mark" />
           {BRAND_NAME}
         </Link>
 
@@ -78,9 +106,7 @@ export default function Nav() {
           </ul>
           {BOOKING_URL && (
             <a
-              href={BOOKING_URL}
-              target="_blank"
-              rel="noopener noreferrer"
+              {...bookingProps("nav")}
               className="inline-flex items-center whitespace-nowrap rounded-full bg-ink px-[18px] py-[11px] text-sm font-semibold text-bg transition-opacity hover:opacity-90"
             >
               Book a demo
@@ -143,9 +169,7 @@ export default function Nav() {
         </ul>
         {BOOKING_URL && (
           <a
-            href={BOOKING_URL}
-            target="_blank"
-            rel="noopener noreferrer"
+            {...bookingProps("nav_menu")}
             className="mt-2 flex items-center justify-center rounded-full bg-ink px-[18px] py-3.5 text-[15px] font-semibold text-bg"
           >
             Book a demo

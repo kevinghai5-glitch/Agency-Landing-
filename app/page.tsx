@@ -1,7 +1,7 @@
 import LandingHero from "@/components/landing/LandingHero";
 import TradesTicker from "@/components/landing/TradesTicker";
-import NewStandard from "@/components/landing/NewStandard";
 import WatchPanel from "@/components/landing/WatchPanel";
+import NewStandard from "@/components/landing/NewStandard";
 import CallAndSystem from "@/components/landing/CallAndSystem";
 import LandingFinalCta from "@/components/landing/LandingFinalCta";
 
@@ -10,9 +10,10 @@ import LandingFinalCta from "@/components/landing/LandingFinalCta";
  *
  *   1. Hero — headline, one sentence, gold + white pills, the drawn phone
  *      scene; then the "Built for" niche chips as a news-bar ticker.
- *   2. Where this is going — the new-standard card: manual vs. system,
+ *   2. The video, immediately: the hero points at it ("Watch below.") and
+ *      it carries no heading of its own.
+ *   3. Where this is going — the new-standard card: manual vs. system,
  *      crew photo on the manual side.
- *   3. Watch it run — the VSL in a sky panel.
  *   4. The call · The system — two halves: the timeline and the compact
  *      workflows card with "See all fifteen →".
  *   5. Close — one line, one gold pill, on the bottom aurora.
@@ -27,8 +28,8 @@ export default function Page() {
     <main>
       <LandingHero />
       <TradesTicker />
-      <NewStandard />
       <WatchPanel />
+      <NewStandard />
       <CallAndSystem />
       <LandingFinalCta />
     </main>
