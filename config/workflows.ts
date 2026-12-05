@@ -56,7 +56,7 @@ export interface Workflow {
   name: string;
   /** Short name for the "hands off to" pills. */
   short: string;
-  group: "always" | "conditional" | "future";
+  group: "always" | "conditional" | "scoped" | "future";
   /** Always-installed only — which of the three jobs this one does. The
    *  offer doc explains the system as answer → book → chase, so the page
    *  does too rather than listing ten in a row. */
@@ -209,29 +209,34 @@ export const WORKFLOWS: Workflow[] = [
     trigger: "a new review lands on your Google listing.",
     offCondition: "only if you reply to them yourself.",
   },
-  // ── FUTURE ADDITIONAL SERVICES ──────────────────────────────────────────
-  // Scoped and priced per business on the call, not part of the standard
-  // build. Same card, same demo, same treatment as everything else — only
-  // the row they sit in differs. These track the offer doc's phase 2 and 3
-  // ladder; if that ladder changes, change these.
+  // ── SCOPED ON THE CALL ──────────────────────────────────────────────────
+  // The 24/7 Service Agent, in a group of its own (2026-12-05). It is not a
+  // "future" service: it is the one we ask about on every call. NOT called
+  // "Conversation AI" anywhere on the site (Kevin, 2026-12-04).
   //
-  // ⚠️ The system NEVER tells a homeowner how serious their problem is.
-  // Rank urgency for the OWNER; never state it back to the customer.
-  //
-  // 24/7 Service Agent (Kevin, 2026-12-04; NOT called "Conversation AI" on
-  // the site): an extra, scoped on the call, and
-  // first in this row. The standard workflows send the FIRST message only;
-  // this is what carries the conversation on from there. So no standard
-  // demo may show the business answering a customer's question in its own
-  // words — that would be this, given away for free.
+  // It picks up where Instant Lead Response and Missed Call Text‑Back stop.
+  // Those send the FIRST message only; this is what carries the
+  // conversation on from there. So no standard demo may show the business
+  // answering a customer's question in its own words — that would be this,
+  // given away for free.
   {
     id: "service-agent",
     name: "24/7 Service Agent",
     short: "24/7 Service Agent",
-    group: "future",
+    group: "scoped",
     line: "When someone texts back, it answers, asks what it needs to and books them in.",
     trigger: "someone replies to a text, a chat or a DM and nobody has answered yet.",
   },
+
+  // ── FUTURE ADDITIONAL SERVICES ──────────────────────────────────────────
+  // Scoped and priced per business on the call, not part of the standard
+  // build. Same demo and same treatment as everything else — only the card
+  // they sit in differs. These track PHASE 2 of the offer doc's ladder
+  // only, in the ladder's order. Phase 3 was dropped (2026-12-05). If the
+  // ladder changes, change these.
+  //
+  // ⚠️ The system NEVER tells a homeowner how serious their problem is.
+  // Rank urgency for the OWNER; never state it back to the customer.
   {
     id: "ai-voice-agent",
     name: "AI Voice Agent",
@@ -247,21 +252,14 @@ export const WORKFLOWS: Workflow[] = [
     group: "future",
     line: "She sends a photo of the damage. It reaches you read, ranked and in order.",
     trigger: "a photo arrives by text, webchat or social DM.",
-  },  {
+  },
+  {
     id: "weather-triggered-campaigns",
     name: "Weather\u2011Triggered Campaigns",
     short: "Weather Triggers",
     group: "future",
     line: "A storm comes through. Past customers who opted in hear from you the same morning.",
     trigger: "a severe weather warning lands for the area you work in.",
-  },
-  {
-    id: "voice-notes-to-crm",
-    name: "Voice Notes to CRM",
-    short: "Voice Notes",
-    group: "future",
-    line: "Your tech talks for thirty seconds in the driveway. The job updates itself.",
-    trigger: "a tech finishes a job and records a short note instead of typing one.",
   },
 ];
 
@@ -271,4 +269,5 @@ export const WORKFLOW_BY_ID: Record<string, Workflow> = Object.fromEntries(
 
 export const ALWAYS = WORKFLOWS.filter((w) => w.group === "always");
 export const CONDITIONAL = WORKFLOWS.filter((w) => w.group === "conditional");
+export const SCOPED = WORKFLOWS.filter((w) => w.group === "scoped");
 export const FUTURE = WORKFLOWS.filter((w) => w.group === "future");

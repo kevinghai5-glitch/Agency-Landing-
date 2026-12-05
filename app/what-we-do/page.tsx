@@ -20,9 +20,10 @@ export const metadata: Metadata = {
  *              No CTAs. (WwdHero.tsx)
  *   Built      one panel (Board.tsx): answer | book | chase side by side
  *              (icon, name and one line each — tap one to watch it), then
- *              three cards in the same columns: what is built every time,
- *              what is on unless there's a reason not to, and the services
- *              scoped on the call. A name opens its demo in a modal
+ *              the same columns again: what is built every time, what is
+ *              on unless there's a reason not to, and the 24/7 Service
+ *              Agent scoped on the call; then the future additional
+ *              services in a strip. A name opens its demo in a modal
  *              (WorkflowCard → DemoDialog).
  *   Not for    the two businesses we turn away (NotForYou)
  *   Closing    the stake and the two doors, on the bottom aurora

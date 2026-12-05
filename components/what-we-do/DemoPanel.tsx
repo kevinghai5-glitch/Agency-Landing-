@@ -44,11 +44,6 @@ const WHO_ICON: Record<Owner, React.ReactNode> = {
       <path d="M4 21c0-4.400 3.600-7 8-7s8 2.600 8 7z" />
     </svg>
   ),
-  tech: (
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M20.700 6.700l-3.200 3.200-2.400-.6-.6-2.400 3.200-3.200a5.200 5.200 0 0 0-6.700 6.500L3.600 17.600a2 2 0 0 0 2.800 2.800l7.400-7.400a5.200 5.200 0 0 0 6.900-6.300z" />
-    </svg>
-  ),
 };
 
 function reducedMotion() {

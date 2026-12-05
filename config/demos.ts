@@ -30,9 +30,9 @@
  */
 
 export type Side = "a" | "b";
-export type Owner = "customer" | "you" | "tech";
+export type Owner = "customer" | "you";
 export type AppKind = "messages" | "phone" | "rhq" | "mail" | "weather" | "reminders" | "social";
-export type ScreenKind = "lock" | "thread" | "call" | "web" | "voice" | "calendar";
+export type ScreenKind = "lock" | "thread" | "call" | "web" | "calendar";
 
 /** A notification on a lock screen. */
 export interface Note {
@@ -117,7 +117,6 @@ export interface PhoneScript {
   web?: Web;
   /** What is said on a call, shown one line at a time. */
   lines?: { who: string; text: string; them?: boolean }[];
-  voice?: { title: string; lines: string[] };
   calendar?: Calendar;
 }
 
@@ -143,7 +142,6 @@ export interface PhoneState {
   web: number;
   /** Calendar: 1 = the open gaps light up, 2 = the new booking is in. */
   cal: number;
-  timer?: string;
 }
 
 export type PhonePatch = Partial<Omit<PhoneState, "call">> & { call?: Partial<CallState> };
@@ -1025,9 +1023,10 @@ export const DEMOS: Record<string, Demo> = {
     },
   },
 
-  // ── FUTURE ADDITIONAL SERVICES ─────────────────────────────────────────
-  // "Without it" here is the standard build: the first text goes out, and
-  // her reply waits for you.
+  // ── SCOPED ON THE CALL ─────────────────────────────────────────────────
+  // The only demo where the business answers a customer's question in its
+  // own words. "Without it" here is the standard build: the first text
+  // goes out, and her reply waits for you.
   "service-agent": {
     sub: "Trained on your business. Connected to your calendar. Answers and books, 24/7.",
     next: false,
@@ -1073,6 +1072,7 @@ export const DEMOS: Record<string, Demo> = {
     },
   },
 
+  // ── FUTURE ADDITIONAL SERVICES ─────────────────────────────────────────
   "ai-voice-agent": {
     sub: "A call comes in and nobody can pick up.",
     people: PEOPLE,
@@ -1218,56 +1218,6 @@ export const DEMOS: Record<string, Demo> = {
         s(1900, { a: { screen: "thread", msgs: 2 } }),
         s(900, { type: "a" }),
         s(1000, { focus: "b", b: { time: "7:06", notes: 2, ago: ["4h ago", "now"] }, buzz: "b" }),
-      ],
-    },
-  },
-
-  "voice-notes-to-crm": {
-    sub: "Your tech finishes a job.",
-    people: { a: { label: "Your tech’s phone", owner: "tech" }, b: YOU },
-    without: {
-      captions: [
-        "**Your tech** finishes at 4:48 PM and drives to the next job.",
-        "**You** are still piecing the day together at nine that night.",
-      ],
-      a: { date: THU },
-      b: { date: THU, notes: [note("messages", "Mike", "Bronte Road’s done. I’ll fill you in tomorrow.")] },
-      steps: [
-        s(0, { focus: "a", a: { screen: "lock", time: "4:48" }, b: { screen: "lock", time: "4:48" } }),
-        s(2000, { a: { time: "5:20" } }),
-        s(1500, { focus: "b", b: { time: "9:02", notes: 1 }, buzz: "b" }),
-      ],
-    },
-    with: {
-      captions: [
-        "**Your tech** talks for thirty seconds in the driveway.",
-        "**You** get the job written up, and the new lead he mentioned.",
-      ],
-      a: {
-        date: THU,
-        voice: {
-          title: "14 Bronte Road",
-          lines: [
-            "“Valley flashing replaced, all good.”",
-            "“She asked about the garage roof.”",
-            "“Tell the office she pays Friday.”",
-          ],
-        },
-      },
-      b: {
-        date: THU,
-        notes: [
-          rhq("Job updated · 14 Bronte Road", "Work done: valley flashing replaced. Note for the office: paying Friday."),
-          rhq("New lead", "New opportunity spotted — garage roof. Card opened in New Lead."),
-        ],
-      },
-      steps: [
-        s(0, { focus: "a", a: { screen: "voice", time: "4:48", timer: "0:00" }, b: { screen: "lock", time: "4:48" } }),
-        s(900, { a: { lines: 1, timer: "0:09" } }),
-        s(1400, { a: { lines: 2, timer: "0:19" } }),
-        s(1400, { a: { lines: 3, timer: "0:30" } }),
-        s(1800, { focus: "b", b: { time: "4:49", notes: 1 }, buzz: "b" }),
-        s(1600, { b: { notes: 2 }, buzz: "b" }),
       ],
     },
   },

@@ -1,4 +1,5 @@
 import { SectionHead } from "@/components/ui/section-head";
+import SwipeRow from "@/components/ui/swipe-row";
 
 /**
  * Who this isn't for — straight from the offer doc's "Not a fit" list.
@@ -24,7 +25,8 @@ export default function NotForYou() {
           }
           className="mb-6 max-w-[60ch]"
         />
-        <div className="grid gap-3 md:grid-cols-2">
+        {/* Side by side from md; on phones, swiped rather than stacked. */}
+        <SwipeRow label="Who this isn't for" gridClassName="sm:gap-3 md:grid-cols-2">
           <Reason title="You don't have enquiries coming in yet">
             This system works on the leads you already get — it answers them
             faster and chases them longer. It doesn't find you new ones. If
@@ -37,7 +39,7 @@ export default function NotForYou() {
             nothing here for us to recover. That's rare — but if it's you,
             you don't need us.
           </Reason>
-        </div>
+        </SwipeRow>
       </div>
     </section>
   );
@@ -45,7 +47,7 @@ export default function NotForYou() {
 
 function Reason({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <div className="on-panel rounded-[22px] bg-surface px-[18px] py-5">
+    <div className="on-panel min-w-0 flex-1 rounded-[22px] bg-surface px-[18px] py-5">
       <h3 className="text-[17px] font-bold leading-snug tracking-[-0.02em] text-ink">
         {title}
       </h3>

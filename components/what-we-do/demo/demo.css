@@ -128,9 +128,6 @@
 .rd-who[data-owner="you"] i {
   background: #2b6b77;
 }
-.rd-who[data-owner="tech"] i {
-  background: #b0703c;
-}
 
 /* ---------- two phones with the words between ---------- */
 .rd-duo {
@@ -381,7 +378,6 @@
 .rd-phone[data-screen="lock"] .rd-lock,
 .rd-phone[data-screen="thread"] .rd-thread,
 .rd-phone[data-screen="web"] .rd-web,
-.rd-phone[data-screen="voice"] .rd-voice,
 .rd-phone[data-screen="calendar"] .rd-cal {
   opacity: 1;
   visibility: visible;
@@ -396,10 +392,6 @@
 .rd-phone[data-owner="you"] {
   --wall: radial-gradient(95% 50% at 88% 4%, #ffb774 0%, rgba(255, 183, 116, 0) 60%), radial-gradient(100% 60% at 6% 34%, #3b8791 0%, rgba(59, 135, 145, 0) 64%),
     radial-gradient(120% 70% at 60% 108%, #0c2f3d 0%, rgba(12, 47, 61, 0) 70%), linear-gradient(#17303c, #0a1820);
-}
-.rd-phone[data-owner="tech"] {
-  --wall: radial-gradient(95% 50% at 14% 6%, #ffd58a 0%, rgba(255, 213, 138, 0) 60%), radial-gradient(100% 60% at 96% 34%, #c2683c 0%, rgba(194, 104, 60, 0) 64%),
-    radial-gradient(120% 70% at 40% 108%, #3a1c12 0%, rgba(58, 28, 18, 0) 70%), linear-gradient(#3a2a22, #17100c);
 }
 .rd-lock {
   background: var(--wall);
@@ -1540,104 +1532,6 @@
   font-size: calc(var(--u) * 14);
   line-height: 1.32;
   color: #3c4043;
-}
-
-/* ---------- a voice note being recorded ---------- */
-.rd-voice {
-  background: radial-gradient(110% 50% at 50% 0%, #34343a 0%, rgba(52, 52, 58, 0) 70%), linear-gradient(#1c1c1e, #050506);
-  color: #fff;
-  text-align: center;
-}
-.rd-vc-top {
-  position: absolute;
-  top: calc(var(--u) * 74);
-  left: 0;
-  right: 0;
-  font-size: calc(var(--u) * 14.5);
-  color: rgba(255, 255, 255, 0.6);
-}
-.rd-vc-title {
-  position: absolute;
-  top: calc(var(--u) * 96);
-  left: calc(var(--u) * 12);
-  right: calc(var(--u) * 12);
-  font-size: calc(var(--u) * 25);
-  font-weight: 600;
-  letter-spacing: -0.02em;
-}
-.rd-vc-timer {
-  position: absolute;
-  top: calc(var(--u) * 142);
-  left: 0;
-  right: 0;
-  font-family: var(--rd-font-clock);
-  font-size: calc(var(--u) * 54);
-  font-weight: 600;
-  line-height: 1;
-  font-variant-numeric: tabular-nums;
-}
-.rd-vc-wave {
-  position: absolute;
-  top: calc(var(--u) * 214);
-  left: calc(var(--u) * 26);
-  right: calc(var(--u) * 26);
-  height: calc(var(--u) * 54);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-.rd-vc-wave i {
-  width: calc(var(--u) * 4);
-  border-radius: calc(var(--u) * 2);
-  background: #ff453a;
-  opacity: 0.22;
-  transition: opacity 0.35s ease;
-}
-.rd-vc-wave i.on {
-  opacity: 1;
-}
-.rd-vc-lines {
-  position: absolute;
-  top: calc(var(--u) * 290);
-  left: calc(var(--u) * 18);
-  right: calc(var(--u) * 18);
-  display: flex;
-  flex-direction: column;
-  gap: calc(var(--u) * 8);
-  text-align: left;
-}
-.rd-vc-line {
-  padding: calc(var(--u) * 11) calc(var(--u) * 14);
-  border-radius: calc(var(--u) * 15);
-  background: rgba(255, 255, 255, 0.12);
-  font-size: calc(var(--u) * 16);
-  line-height: 1.3;
-  letter-spacing: -0.012em;
-  opacity: 0;
-  transform: translateY(calc(var(--u) * 10));
-  transition: opacity 0.3s ease, transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-.rd-vc-line.is-on {
-  opacity: 1;
-  transform: none;
-}
-.rd-vc-stop {
-  position: absolute;
-  left: 50%;
-  bottom: calc(var(--u) * 52);
-  width: calc(var(--u) * 68);
-  height: calc(var(--u) * 68);
-  margin-left: calc(var(--u) * -34);
-  border-radius: 50%;
-  box-shadow: inset 0 0 0 calc(var(--u) * 3.5) #fff;
-  display: grid;
-  place-items: center;
-}
-.rd-vc-stop i {
-  width: calc(var(--u) * 26);
-  height: calc(var(--u) * 26);
-  border-radius: calc(var(--u) * 6);
-  background: #ff453a;
 }
 
 /* ==========================================================================

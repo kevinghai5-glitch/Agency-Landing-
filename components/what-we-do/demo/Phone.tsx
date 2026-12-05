@@ -6,7 +6,7 @@ import type { AppKind, Calendar, Owner, PhoneScript, PhoneState, Thread, Web } f
 
 /**
  * ONE PHONE. Every screen it can show is in the DOM at once (call, lock
- * screen, message thread, a web page, a voice note); `state.screen` decides
+ * screen, message thread, a web page, a calendar); `state.screen` decides
  * which one is visible and the counts in `state` decide how much of each
  * has happened yet. Styles and the sizing trick are in ./demo.css.
  *
@@ -25,9 +25,6 @@ const BUZZ: Keyframe[] = [
   { transform: "translateX(1.6px) rotate(0.4deg)", offset: 0.84 },
   { transform: "none" },
 ];
-
-/* The bars of the voice-note waveform, as heights in phone units. */
-const WAVE = [14, 26, 40, 22, 34, 50, 30, 18, 38, 46, 24, 12, 30, 44, 52, 36, 20, 28, 42, 32, 16, 24, 48, 38, 26, 14, 34, 44, 22, 30, 18, 12];
 
 const I = {
   signal: (
@@ -350,33 +347,6 @@ export default function Phone({
           {script.web && <WebScreen web={script.web} stage={state.web} />}
           {script.calendar && <CalendarScreen cal={script.calendar} step={state.cal} />}
 
-          {/* VOICE NOTE */}
-          {script.voice && (
-            <div className="rd-scr rd-voice">
-              <div className="rd-vc-top">New voice note</div>
-              <div className="rd-vc-title">{script.voice.title}</div>
-              <div className="rd-vc-timer">{state.timer ?? "0:00"}</div>
-              <div className="rd-vc-wave">
-                {WAVE.map((h, i) => (
-                  <i
-                    key={i}
-                    className={i < Math.round((WAVE.length * state.lines) / script.voice!.lines.length) ? "on" : undefined}
-                    style={{ height: `calc(var(--u) * ${h})` }}
-                  />
-                ))}
-              </div>
-              <div className="rd-vc-lines">
-                {script.voice.lines.map((l, i) => (
-                  <div key={i} className={clsx("rd-vc-line", i < state.lines && "is-on")}>
-                    {l}
-                  </div>
-                ))}
-              </div>
-              <div className="rd-vc-stop">
-                <i />
-              </div>
-            </div>
-          )}
 
           <div className="rd-hb" />
          </div>

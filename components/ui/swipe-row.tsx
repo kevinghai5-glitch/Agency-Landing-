@@ -21,6 +21,7 @@ export default function SwipeRow({
   gridClassName,
   label,
   className,
+  itemClassName = "w-[78%] max-w-[320px]",
 }: {
   children: ReactNode[];
   /** Classes for the sm+ grid, e.g. "sm:grid-cols-2 lg:grid-cols-4". */
@@ -28,6 +29,10 @@ export default function SwipeRow({
   /** Accessible name for the row, e.g. "Always installed". */
   label: string;
   className?: string;
+  /** A card's width on phones. Wide enough that the next card still peeks
+   *  in; text-heavy cards (the /what-we-do board) want more than the
+   *  default. */
+  itemClassName?: string;
 }) {
   const ref = useRef<HTMLUListElement>(null);
   const [index, setIndex] = useState(0);
@@ -76,7 +81,7 @@ export default function SwipeRow({
         {children.map((child, i) => (
           <li
             key={i}
-            className="flex w-[78%] max-w-[320px] flex-none snap-start sm:w-auto sm:max-w-none"
+            className={cn("flex flex-none snap-start sm:w-auto sm:max-w-none", itemClassName)}
           >
             {child}
           </li>

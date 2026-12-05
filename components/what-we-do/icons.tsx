@@ -185,13 +185,6 @@ const SHAPES: Record<string, ReactNode> = {
       <path d="m13 12-3 5h4l-3 5" />
     </>
   ),
-  // sticky-note
-  "voice-notes-to-crm": (
-    <>
-      <path d="M16 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8Z" />
-      <path d="M15 3v4a2 2 0 0 0 2 2h4" />
-    </>
-  ),
   // layout-dashboard
   "CRM Pipeline": (
     <>
