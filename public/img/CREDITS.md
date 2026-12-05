@@ -10,6 +10,8 @@ building restoration, not fire damage, so it is the first to replace.
 | file              | source                                              | licence        |
 |-------------------|-----------------------------------------------------|----------------|
 | crew.jpg          | "FEMA - 44364 - Roof repair workers in Oklahoma" — Win Henderson / FEMA | public domain |
+| demo-site.jpg     | crop of crew.jpg (the website hero inside the demo phones) | public domain |
+| demo-photo.jpg    | crop of crew.jpg (the photo texted in the Photo Triage demo) | public domain |
 | trade-garage.jpg  | "Cottenham Drive, Wimbledon…" — Acabashi             | CC BY-SA 4.0   |
 | trade-roofing.jpg | "2022-06-15 … replacing the roof…" — Famartin         | CC BY-SA 4.0   |
 | trade-pest.jpg    | "A day in the life — Pest Management" — U.S. Air Force| public domain  |
@@ -27,3 +29,7 @@ building restoration, not fire damage, so it is the first to replace.
 | trade-fire.jpg        | "Copped Hall interior stairwell restoratio…" — Acabashi | CC BY-SA 4.0 |
 | trade-concrete.jpg    | "US Navy 060815-N-8391L-098 U.S. Navy Chie…" — U.S. Navy photo by Mass Comm | Public domain |
 | trade-pressure.jpg    | "Quilcene NFH pressure washing raceways 13…" — USFWS | Public domain |
+
+## Icons
+
+The outline icons in the "What gets built" section (`components/what-we-do/icons.tsx`) are from Lucide (lucide.dev), ISC licence, copied into the file.

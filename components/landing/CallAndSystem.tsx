@@ -7,8 +7,9 @@ import SwipeRow from "@/components/ui/swipe-row";
 /**
  * Two halves in the SAME dress, side by side from md and a swipeable row
  * on phones (SwipeRow): "The call" (thirty minutes, one number, the
- * compact timeline) and "The system" (fifteen workflows, five named, See
- * all fifteen →). Both are beige panels with a gold chip, a heading with
+ * compact timeline) and "The system" (a few workflows named, then See
+ * the whole system → — deliberately NO count, here or on /what-we-do).
+ * Both are beige panels with a gold chip, a heading with
  * one gold phrase, and white pieces inside.
  *
  * The timeline follows the Zoom Call Playbook (SOPs/Zoom SOP.pdf, §3
@@ -104,7 +105,7 @@ export default function CallAndSystem() {
         <div>
           <Eyebrow>The system</Eyebrow>
           <h2 className="mt-2.5 text-ink text-[32px]">
-            Fifteen workflows. <em className="not-italic text-accent">One path.</em>
+            Every enquiry. <em className="not-italic text-accent">One path.</em>
           </h2>
           <p className="mt-2.5 text-base text-muted">
             Every enquiry lands on one board; each stage sets off the next follow-up on its own.
@@ -116,10 +117,10 @@ export default function CallAndSystem() {
               {t}
             </span>
           ))}
-          <span className="px-1 py-[7px] text-[13px] font-semibold text-muted">+10 more</span>
+          <span className="px-1 py-[7px] text-[13px] font-semibold text-muted">and more</span>
         </div>
         <Link href={WHAT_WE_DO_URL} className="pill pill--ink self-start">
-          See all fifteen →
+          See the whole system →
         </Link>
       </TiltCard>
       </SwipeRow>

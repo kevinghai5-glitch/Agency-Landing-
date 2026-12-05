@@ -4,8 +4,10 @@ import BookingButton from "./BookingButton";
 import HeroScene from "./HeroScene";
 
 /**
- * Home hero — the approved mock. Headline left with one gold phrase, one
- * sentence, gold + white pills and the fine print; the drawn scene
+ * Home hero — the approved mock. Headline left with one highlighted phrase
+ * ("booked jobs": black text on a gold marker stroke, `.marker` in
+ * globals.css — NOT gold text, and the full stop stays outside the stroke;
+ * Kevin, 2026-12-04), one sentence, gold + white pills and the fine print; the drawn scene
  * (HeroScene) on the right. The "Built for" niche chips run as a ticker
  * directly under the hero (TradesTicker).
  *
@@ -19,7 +21,7 @@ export default function LandingHero() {
       <div>
         <h1 className="text-ink text-[38px] sm:text-[48px] lg:text-[60px]">
           We build and deploy custom AI infrastructure that turns more of your
-          leads into <em className="not-italic text-accent">booked jobs.</em>
+          leads into <em className="marker mr-0 pr-[0.04em]">booked jobs</em>.
         </h1>
         <p className="mt-6 max-w-[52ch] text-[19px] leading-[1.45] text-muted">
           Custom AI infrastructure for home exterior and emergency service

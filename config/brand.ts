@@ -132,7 +132,7 @@ export const TEXT_US_URL = "/text-us";
  * prospect is:
  *
  *   HOME_URL        the VSL landing page — headline, video, book a demo.
- *   WHAT_WE_DO_URL  what gets installed — the fifteen workflows and the map.
+ *   WHAT_WE_DO_URL  what gets built — the infrastructure and the workflows.
  *   SCAN_URL        the free scan + internal-leaks quiz.
  */
 export const HOME_URL = "/";

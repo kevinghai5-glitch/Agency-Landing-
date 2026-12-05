@@ -15,7 +15,7 @@ import LandingFinalCta from "@/components/landing/LandingFinalCta";
  *   3. Where this is going — the new-standard card: manual vs. system,
  *      crew photo on the manual side.
  *   4. The call · The system — two halves: the timeline and the compact
- *      workflows card with "See all fifteen →".
+ *      workflows card with "See the whole system →".
  *   5. Close — one line, one gold pill, on the bottom aurora.
  *
  *

@@ -91,7 +91,7 @@ body {
   }
 
   /* The pill button. gold = the door, white = the quiet second option,
-     ink = navigation-ish actions ("See all fifteen"). */
+     ink = navigation-ish actions ("See the whole system"). */
   .pill {
     display: inline-flex;
     align-items: center;
@@ -137,6 +137,29 @@ body {
     letter-spacing: 0.1em;
   }
 
+  /* A highlighter stroke behind a phrase in a headline: black text, gold
+     marker (both heroes use it for the result — "booked jobs", "land more
+     paid clients"). The band stops short of the top and bottom of the text
+     box because headline lines are set tight; a full-height fill would
+     paint over the lines above and below. Cloned so a phrase that wraps
+     gets a finished stroke on each line. */
+  .marker {
+    font-style: normal;
+    color: rgb(var(--ink));
+    margin: 0 -0.1em;
+    padding: 0 0.1em;
+    border-radius: 0.14em;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    background-image: linear-gradient(
+      to bottom,
+      transparent 18%,
+      rgb(var(--accent) / 0.34) 18%,
+      rgb(var(--accent) / 0.34) 88%,
+      transparent 88%
+    );
+  }
+
   /* The big panel and the cards inside it. Depth comes from nesting tints,
      never from borders. */
   /* Frosted, not painted: a translucent white so the aurora shows
@@ -168,6 +191,19 @@ body {
     box-shadow:
       0 0 0 1px rgba(255, 255, 255, 0.06),
       0 12px 32px rgba(0, 0, 0, 0.35);
+  }
+  /* The same idea for a small pill on the panel: a hairline and a short
+     lift. The big card's shadow under twenty chips reads as fog. */
+  .on-panel-sm {
+    box-shadow:
+      0 0 0 1px rgba(26, 24, 20, 0.05),
+      0 1px 2px rgba(26, 24, 20, 0.05),
+      0 4px 12px rgba(26, 24, 20, 0.05);
+  }
+  :root[data-theme="dark"] .on-panel-sm {
+    box-shadow:
+      0 0 0 1px rgba(255, 255, 255, 0.07),
+      0 4px 12px rgba(0, 0, 0, 0.3);
   }
   @media (max-width: 640px) {
     .panel {
@@ -242,7 +278,7 @@ body {
 @media (max-width: 640px) {
   .demo-dialog {
     width: 100vw;
-    max-height: 94dvh;
+    max-height: calc(100dvh - 12px);
     margin: auto 0 0;
     border-radius: 28px 28px 0 0;
   }
@@ -401,5 +437,45 @@ html.demo-open {
   .animate-soft-pulse,
   .animate-tick-in {
     animation: none;
+  }
+}
+
+/* /what-we-do hero tiles (WwdHero.tsx). The lit tile plays its scene in:
+   `wwd-pop` brings a piece in, `wwd-out` takes the open calendar slot away
+   as the booking lands. What landed stays until the loop starts over. Opacity and
+   transform only. Nothing here runs under reduced motion: the component
+   never adds the classes (it stops cycling), and the rule below is the
+   backstop. */
+@keyframes wwd-pop {
+  from {
+    opacity: 0;
+    transform: var(--pop-from, translateY(8px) scale(0.95));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes wwd-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+.wwd-pop {
+  animation: wwd-pop 0.5s cubic-bezier(0.2, 1.2, 0.35, 1) both;
+}
+.wwd-out {
+  animation: wwd-out 0.3s ease both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .wwd-pop {
+    animation: none;
+  }
+  .wwd-out {
+    animation: none;
+    opacity: 0;
   }
 }

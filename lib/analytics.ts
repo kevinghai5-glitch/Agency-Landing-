@@ -11,7 +11,7 @@
  *   scan_step       each question answered: WHERE the drop-off is
  *   scan_complete   finished, with the trade and the total bucket
  *   booking_click   the conversion. Mark this a key event in GA4.
- *   demo_open       which of the fifteen workflows people open
+ *   demo_open       which workflow people open
  *   chat_open       the GoHighLevel widget was opened
  *
  * Nothing identifying is ever sent — no names, no emails, no phone
@@ -64,7 +64,7 @@ export const analytics = {
   /** THE conversion. `from` says which page sent them. */
   bookingClick: (from: string) => track("booking_click", { from }),
 
-  demoOpen: (workflowId: string, via: "card" | "map" | "handoff") =>
+  demoOpen: (workflowId: string, via: "card" | "handoff") =>
     track("demo_open", { workflow: workflowId, via }),
 
   chatOpen: () => track("chat_open"),

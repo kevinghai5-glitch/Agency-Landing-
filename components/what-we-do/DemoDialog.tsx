@@ -8,8 +8,8 @@ import DemoPanel from "./DemoPanel";
  * The demo, in a MODAL: a native <dialog> opened with showModal(), so the
  * browser gives us the top layer, the backdrop, Escape, focus moving in on
  * open and back to the card on close, and an inert page behind it. The
- * board never moves. Clicking the backdrop closes; a hand-off pill swaps
- * the workflow in place. Below sm it rises as a bottom sheet (globals.css,
+ * board never moves. Clicking the backdrop closes. Below sm it rises as a
+ * bottom sheet (globals.css,
  * .demo-dialog).
  *
  * THE OPEN: the card you clicked grows into the panel. On open we measure
@@ -17,7 +17,8 @@ import DemoPanel from "./DemoPanel";
  * transformed to sit exactly over the card, and let it travel to its
  * place while the content fades in. Close runs it in reverse — the panel
  * shrinks back into its card. Opened from the map (no card on screen) it
- * simply rises and fades in; a hand-off swap cross-fades the content.
+ * simply rises and fades in; if the workflow changes while it is open, the
+ * content cross-fades.
  * All of it is transform + opacity via the Web Animations API — nothing
  * paints per frame — and none of it runs under prefers-reduced-motion.
  */
@@ -32,13 +33,11 @@ export default function DemoDialog({
   workflow,
   originId,
   onClose,
-  onNavigate,
 }: {
   workflow: Workflow | null;
   /** The card that opened it (its rectangle is the start/end of the morph). */
   originId: string | null;
   onClose: () => void;
-  onNavigate: (id: string) => void;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
   const innerRef = useRef<HTMLDivElement>(null);
@@ -97,7 +96,7 @@ export default function DemoDialog({
           );
         }
       } else if (shownId.current && shownId.current !== workflow.id) {
-        // A hand-off swapped the workflow while open: cross-fade the content.
+        // The workflow changed while open: cross-fade the content.
         el.scrollTop = 0;
         if (!reduceMotion()) {
           inner?.animate(
@@ -187,7 +186,7 @@ export default function DemoDialog({
     >
       <div ref={innerRef}>
         {workflow && (
-          <DemoPanel workflow={workflow} onClose={requestClose} onNavigate={onNavigate} />
+          <DemoPanel key={workflow.id} workflow={workflow} onClose={requestClose} />
         )}
       </div>
     </dialog>

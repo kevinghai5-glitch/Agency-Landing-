@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { BRAND_NAME } from "@/config/brand";
 import WwdHero from "@/components/what-we-do/WwdHero";
 import Board from "@/components/what-we-do/Board";
+import NotForYou from "@/components/what-we-do/NotForYou";
 import WwdClosing from "@/components/what-we-do/WwdClosing";
 
 export const metadata: Metadata = {
@@ -13,11 +14,21 @@ export const metadata: Metadata = {
 /**
  * /what-we-do — the approved mock:
  *
- *   Hero       text only: h1 + one line + Book a demo / run the scan
- *   Installed  one panel: ten cards, then five conditional — each opens its
- *              demo INLINE (Board.tsx → WorkflowCard → DemoPanel)
- *   The map    five ways in → one chain → the pipeline (FitsTogether)
+ *   Hero       h1 + one line on the left; on the right three tiles
+ *              (answers, books, chases) that light up in turn, each
+ *              playing a tiny scene. The headline itself stays still.
+ *              No CTAs. (WwdHero.tsx)
+ *   Built      one panel (Board.tsx): answer | book | chase side by side
+ *              (icon, name and one line each — tap one to watch it), then
+ *              three cards in the same columns: what is built every time,
+ *              what is on unless there's a reason not to, and the services
+ *              scoped on the call. A name opens its demo in a modal
+ *              (WorkflowCard → DemoDialog).
+ *   Not for    the two businesses we turn away (NotForYou)
  *   Closing    the stake and the two doors, on the bottom aurora
+ *
+ * NO COUNTS anywhere on this page. The offer is tailored on the call, so
+ * "ten", "five" and "fifteen" must not come back in any heading or label.
  *
  * RULES: no pricing or dollar figures; no testimonials, logos, case
  * studies, counters, stock or AI imagery; no forms of any kind — the A2P
@@ -30,6 +41,7 @@ export default function WhatWeDoPage() {
     <main>
       <WwdHero />
       <Board />
+      <NotForYou />
       <WwdClosing />
     </main>
   );
