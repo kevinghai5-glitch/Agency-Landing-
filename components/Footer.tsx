@@ -6,6 +6,8 @@ import {
   CONTACT_EMAIL,
   CONTACT_MAILTO,
   CONTACT_URL,
+  FAQ_URL,
+  ROOFING_URL,
   TEXT_US_URL,
   PRIVACY_URL,
   TERMS_URL,
@@ -71,6 +73,18 @@ export default function Footer() {
 
         <div className="flex flex-col gap-4 pt-2 sm:flex-row sm:items-center sm:justify-between">
           <ul className="flex flex-wrap items-center gap-x-6 gap-y-2">
+            {/* Not compliance links — the roofing page and the FAQ live
+                here because the nav is the three funnel pages only. */}
+            <li>
+              <a href={ROOFING_URL} className="hover:text-ink transition-colors">
+                For roofers
+              </a>
+            </li>
+            <li>
+              <a href={FAQ_URL} className="hover:text-ink transition-colors">
+                FAQ
+              </a>
+            </li>
             <li>
               <a href={CONTACT_URL} className="hover:text-ink transition-colors">
                 Contact

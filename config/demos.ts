@@ -220,18 +220,18 @@ const INSTANT_TEXT =
 const MISSED_TEXT = "Sorry we missed you — this is Apex Roofing. What’s going on?";
 const MISSED_REPLY = "Shingles came off in the storm last night.";
 const AFTER_HOURS_TEXT =
-  "Thanks for reaching out — we’re closed until 8:00 AM. Grab a slot here and we’ll confirm first thing: apexroofing.ca/book";
+  "Thanks for reaching out — we’re closed until 8:00 AM. Pick a time here and we’ll confirm when we open: apexroofing.ca/book";
 const CONFIRM_TEXT = "You’re booked for Thursday at 9:00 AM. We’ll remind you the day before. Reply C to cancel.";
 const REMIND_DAY = "You’re booked for tomorrow at 9:00 AM.";
 const REMIND_HOURS = "See you in a couple of hours.";
-const MISSED_VISIT_TEXT = "Sorry we missed you this morning — want to grab another time? apexroofing.ca/book";
+const MISSED_VISIT_TEXT = "Sorry we missed you this morning — want to pick another time? apexroofing.ca/book";
 const ESTIMATE_TEXT = "Hi Sarah — any questions on the estimate we sent Tuesday?";
 const ESTIMATE_TEXT_2 = "Still happy to walk you through it.";
-const NURTURE_TEXT = "Hi Sarah — no pressure on the quote. If you want a second look before the fall rain, we’re around.";
+const NURTURE_TEXT = "Hi Sarah — no pressure on the quote. If you want to go over it again before the fall rain, we’re here.";
 const NURTURE_TEXT_2 = "Hi Sarah — Apex Roofing. We’re booking fall jobs now. Want us to hold a spot for your roof?";
 const REVIEW_TEXT = "Thanks for having us out, Sarah — mind leaving a quick review? apexroofing.ca/review";
 const CHAT_TEXT =
-  "Hi Sarah — Apex Roofing, picking up from the chat. We can be out first thing. Book here, or reply and we’ll call: apexroofing.ca/book";
+  "Hi Sarah — Apex Roofing, following up on your chat. We can come out tomorrow morning. Book here, or reply and we’ll call: apexroofing.ca/book";
 // Webchat and DMs are standard, so their replies are fixed messages, not
 // answers to her question in the business's own words — that is
 // the 24/7 Service Agent, which is an extra.
@@ -243,7 +243,7 @@ const REACTIVATION_TEXT =
 // The 24/7 Service Agent. Her question is one a fixed message can't answer;
 // the two times it offers are the two open gaps in the owner's calendar.
 const AGENT_Q = "Shingles came off in the storm. Do you do repairs?";
-const AGENT_OFFER = "We do. I’ve got tomorrow at 9:00 AM or 1:00 PM. Which suits you?";
+const AGENT_OFFER = "We do. I’ve got tomorrow at 9:00 AM or 1:00 PM. Which works for you?";
 const AGENT_PICK = "9, please. 14 Bronte Road.";
 const AGENT_BOOKED = "Booked: tomorrow at 9:00 AM, 14 Bronte Road. See you then.";
 const TOMORROW: Calendar = {
@@ -266,10 +266,10 @@ const TOMORROW: Calendar = {
   ],
 };
 const PHOTO_REPLY =
-  "Thanks Sarah — we’ve got your photo and the owner has seen it. The first slot tomorrow is yours if you want it: apexroofing.ca/book";
+  "Thanks Sarah — we got your photo and the owner has seen it. The first opening tomorrow is yours if you want it: apexroofing.ca/book";
 const WEATHER_TEXT =
-  "Morning Sarah — Apex Roofing. Rough wind overnight. If you want us to take a look at your roof, we’ve kept slots free today: apexroofing.ca/book";
-const WEATHER_REPLY = "Yes please, there’s a tile in the driveway.";
+  "Morning Sarah — Apex Roofing. There was strong wind overnight. If you want us to check your roof, we’ve kept some times open today: apexroofing.ca/book";
+const WEATHER_REPLY = "Yes please, there’s a roof tile in the driveway.";
 
 /* ── the pages she uses ───────────────────────────────────────────────── */
 const estimateForm = (message: string): Web => ({
@@ -360,7 +360,7 @@ export const DEMOS: Record<string, Demo> = {
       a: { date: TUE, web: estimateForm("Shingles off after the storm") },
       b: {
         date: TUE,
-        notes: [note("mail", "Website form", `New enquiry from ${HER}, ${HER_NUM}: Shingles off after the storm`)],
+        notes: [note("mail", "Website form", `New lead from ${HER}, ${HER_NUM}: Shingles off after the storm`)],
       },
       steps: [
         s(0, { focus: "a", a: { screen: "web", time: "8:12" }, b: { screen: "lock", time: "8:12" } }),
@@ -401,7 +401,7 @@ export const DEMOS: Record<string, Demo> = {
     sub: "You miss a call.",
     people: PEOPLE,
     without: {
-      captions: ["**Sarah** gets voicemail and tries the next roofer.", "**You** find a missed call when you climb down."],
+      captions: ["**Sarah** gets voicemail and tries the next roofer.", "**You** find a missed call when you get off the roof."],
       a: { date: WED },
       b: { date: WED, notes: [MISSED_CALL] },
       steps: [
@@ -452,7 +452,7 @@ export const DEMOS: Record<string, Demo> = {
       a: { date: TUE, web: estimateForm("Quote for a new roof — no rush") },
       b: {
         date: TUE,
-        notes: [note("mail", "Website form", `New enquiry from ${HER}, ${HER_NUM}: Quote for a new roof — no rush`)],
+        notes: [note("mail", "Website form", `New lead from ${HER}, ${HER_NUM}: Quote for a new roof — no rush`)],
       },
       steps: [
         s(0, { focus: "a", a: { screen: "web", time: "9:40" }, b: { screen: "lock", time: "9:40" } }),
@@ -510,7 +510,7 @@ export const DEMOS: Record<string, Demo> = {
     with: {
       captions: [
         "**Sarah** asks for a call, and her phone rings a minute later. It’s you.",
-        "**You** get a buzz with her name and number, and call.",
+        "**You** get an alert with her name and number, and call her.",
       ],
       a: {
         date: TUE,
@@ -558,7 +558,7 @@ export const DEMOS: Record<string, Demo> = {
     with: {
       captions: [
         "**Sarah** gets a confirmation, then a reminder the day before and two hours before.",
-        "**You** turn up, and she’s expecting you.",
+        "**You** show up, and she’s home and expecting you.",
       ],
       a: {
         date: TUE,
@@ -630,10 +630,10 @@ export const DEMOS: Record<string, Demo> = {
   },
 
   "missed-visit-recovery": {
-    sub: "Your crew turns up and nobody’s home.",
+    sub: "Your crew shows up and nobody’s home.",
     people: PEOPLE,
     without: {
-      captions: ["**Sarah** forgot the visit, and never hears about it again.", "**You** write off the trip."],
+      captions: ["**Sarah** forgot the visit, and never hears about it again.", "**You** wasted the trip."],
       a: { date: THU },
       b: { date: THU, notes: [NOBODY_HOME] },
       steps: [
@@ -646,7 +646,7 @@ export const DEMOS: Record<string, Demo> = {
     with: {
       captions: [
         "**Sarah** gets a text an hour later, and rebooks for Monday.",
-        "**You** get the job back without chasing anyone.",
+        "**You** get the job back, and nobody had to call her.",
       ],
       a: {
         date: THU,
@@ -668,7 +668,7 @@ export const DEMOS: Record<string, Demo> = {
 
   // ── CHASE ──────────────────────────────────────────────────────────────
   "estimate-follow-up": {
-    sub: "You send a quote and the customer goes quiet.",
+    sub: "You send a quote and the customer stops replying.",
     people: PEOPLE,
     without: {
       captions: [
@@ -686,7 +686,7 @@ export const DEMOS: Record<string, Demo> = {
     with: {
       captions: [
         "**Sarah** gets four follow-ups over sixteen days, until she replies.",
-        "**You** get a buzz the moment she does.",
+        "**You** get an alert as soon as she replies.",
       ],
       a: {
         date: THU,
@@ -720,7 +720,7 @@ export const DEMOS: Record<string, Demo> = {
     without: {
       captions: [
         "**Sarah** liked the quote and got busy. She never hears from you again.",
-        "**You** are on to newer jobs.",
+        "**You** are busy with newer jobs.",
       ],
       a: { date: "Monday, May 4", notes: [QUOTE_EMAIL] },
       b: { date: "Monday, May 4" },
@@ -736,7 +736,7 @@ export const DEMOS: Record<string, Demo> = {
     },
     with: {
       captions: [
-        "**Sarah** keeps hearing from you, lightly, for sixty days.",
+        "**Sarah** gets a short text from you now and then, for sixty days.",
         "**You** hear from her the moment she’s ready.",
       ],
       a: {
@@ -905,18 +905,18 @@ export const DEMOS: Record<string, Demo> = {
     people: PEOPLE,
     without: {
       captions: [
-        "**Sarah** means to pay, and says she’ll sort it when you’re there.",
-        "**You** chase the deposit yourself, between jobs.",
+        "**Sarah** means to pay, and says she’ll pay when you get there.",
+        "**You** have to ask for the deposit yourself, between jobs.",
       ],
       a: {
         date: TUE,
         thread: sms(
           at("Today 11:30 AM"),
           them("Hi Sarah, any chance you can send the deposit before Thursday?"),
-          me("I’ll sort it when you’re here."),
+          me("I’ll pay when you get here."),
         ),
       },
-      b: { date: TUE, notes: [note("messages", HER, "I’ll sort it when you’re here.")] },
+      b: { date: TUE, notes: [note("messages", HER, "I’ll pay when you get here.")] },
       steps: [
         s(0, { focus: "a", a: { screen: "thread", time: "11:30", msgs: 2 }, b: { screen: "lock", time: "11:30" } }),
         s(1100, { type: "a" }),
@@ -926,7 +926,7 @@ export const DEMOS: Record<string, Demo> = {
     with: {
       captions: [
         "**Sarah** gets a payment link by text and pays from her phone.",
-        "**You** see the deposit land. Nobody chased it.",
+        "**You** see the deposit come in. Nobody had to ask for it.",
       ],
       a: {
         date: TUE,
@@ -1006,7 +1006,7 @@ export const DEMOS: Record<string, Demo> = {
         "**Customers** see you thank a five-star review the same morning.",
         "**You** get the one-star as a draft. Nothing posts until you say so.",
       ],
-      a: { date: TUE, web: reviews("Thanks, Sarah. Glad we could get it sorted for you.") },
+      a: { date: TUE, web: reviews("Thanks, Sarah. Glad we could get it fixed for you.") },
       b: {
         date: TUE,
         notes: [
@@ -1052,7 +1052,7 @@ export const DEMOS: Record<string, Demo> = {
     with: {
       captions: [
         "**Sarah** asks if you do repairs. It knows you do, and offers her the two times your calendar has open.",
-        "**You** find her booked into the 9:00\u00a0AM gap. Nobody picked up a phone.",
+        "**You** find her booked into your open 9:00\u00a0AM time. Nobody picked up a phone.",
       ],
       a: {
         date: WED,
@@ -1105,7 +1105,7 @@ export const DEMOS: Record<string, Demo> = {
           {
             who: BIZ,
             them: true,
-            text: "Booked for tomorrow 8am, and I’m flagging it to the owner now. You’ll get a text confirmation in a moment.",
+            text: "Booked for tomorrow 8am, and I’m letting the owner know now. You’ll get a text confirming it in a moment.",
           },
         ],
       },
@@ -1137,7 +1137,7 @@ export const DEMOS: Record<string, Demo> = {
     without: {
       captions: [
         "**Sarah** sends a photo of her roof at 6:02 AM, and waits.",
-        "**You** get to it when you get to your inbox.",
+        "**You** see it whenever you next check your messages.",
       ],
       a: { date: WED, thread: sms(at("Today 6:02 AM"), { from: "me", photo: "/img/demo-photo.jpg" }) },
       b: { date: WED, notes: [note("messages", HER, "Attachment: 1 Image")] },
@@ -1151,8 +1151,8 @@ export const DEMOS: Record<string, Demo> = {
     },
     with: {
       captions: [
-        "**Sarah** gets an answer and a time, so she stops ringing round.",
-        "**You** get it first, read and ranked, before you’ve opened the van door.",
+        "**Sarah** gets a text back with a time, so she doesn’t call other roofers.",
+        "**You** get her photo with a note on what it shows, listed first because it’s urgent.",
       ],
       a: {
         date: WED,
@@ -1161,7 +1161,7 @@ export const DEMOS: Record<string, Demo> = {
       b: {
         date: WED,
         notes: [
-          rhq("Top of your morning", `${HER}, 14 Bronte Road. Ridge tiles off, felt torn, open to weather.`),
+          rhq("Most urgent today", `${HER}, 14 Bronte Road. Tiles missing at the top of the roof. Rain can get in.`),
           rhq(HER, `She’s been offered the first slot tomorrow and knows you’ve seen it. Call her: ${HER_NUM}`),
         ],
       },
@@ -1180,7 +1180,7 @@ export const DEMOS: Record<string, Demo> = {
     people: PEOPLE,
     without: {
       captions: [
-        "**Sarah** wakes up to a tile in the driveway, and calls the first roofer she finds.",
+        "**Sarah** wakes up to a roof tile in her driveway, and calls the first roofer she finds.",
         "**You** never hear from her.",
       ],
       a: { date: WED, notes: [WIND_WARNING] },
@@ -1198,7 +1198,7 @@ export const DEMOS: Record<string, Demo> = {
     },
     with: {
       captions: [
-        "**Sarah** opted in to texts from you. At 7:00 AM, not 3:00 AM, she gets one.",
+        "**Sarah** agreed to get texts from you. She gets one at 7:00 AM, not in the middle of the night.",
         "**You** get her reply as a new lead.",
       ],
       a: {

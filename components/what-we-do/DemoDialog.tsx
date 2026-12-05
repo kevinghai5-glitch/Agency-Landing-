@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef } from "react";
 import type { Workflow } from "@/config/workflows";
+import { workflowUrl } from "@/config/brand";
 import DemoPanel from "./DemoPanel";
 
 /**
@@ -33,11 +34,15 @@ export default function DemoDialog({
   workflow,
   originId,
   onClose,
+  pageLinks = false,
 }: {
   workflow: Workflow | null;
   /** The card that opened it (its rectangle is the start/end of the morph). */
   originId: string | null;
   onClose: () => void;
+  /** Show the "How it works" link to the workflow's own page. Off when the
+   *  demo is opened FROM that page. */
+  pageLinks?: boolean;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
   const innerRef = useRef<HTMLDivElement>(null);
@@ -118,6 +123,10 @@ export default function DemoDialog({
     }
   }, [workflow, originRect]);
 
+  // Leaving the page with the modal open (its "How it works" link): the
+  // dialog goes with the page, so the scroll lock must go too.
+  useEffect(() => () => document.documentElement.classList.remove("demo-open"), []);
+
   // Shrink back into the card, then let the parent drop the state.
   const requestClose = useCallback(() => {
     const el = ref.current;
@@ -186,7 +195,12 @@ export default function DemoDialog({
     >
       <div ref={innerRef}>
         {workflow && (
-          <DemoPanel key={workflow.id} workflow={workflow} onClose={requestClose} />
+          <DemoPanel
+            key={workflow.id}
+            workflow={workflow}
+            onClose={requestClose}
+            pageHref={pageLinks ? workflowUrl(workflow.id) : undefined}
+          />
         )}
       </div>
     </dialog>

@@ -206,8 +206,8 @@ function TradeStep({
         What kind of business is this?
       </h2>
       <p className="mt-3 max-w-[52ch] text-base text-muted">
-        So we price the leaks against what a business like yours typically
-        sees, not a generic average.
+        So we can work out what you&apos;re losing based on businesses like
+        yours, not a general average.
       </p>
       <div className="mt-7 flex flex-wrap gap-2">
         {TRADE_CHOICES.map((c) => (
@@ -319,9 +319,9 @@ function Results({
           ))}
         </ul>
         <p className="mt-6 max-w-[56ch] text-base text-muted">
-          Nothing here is worth a call. If that holds up against your real
-          numbers, don&apos;t book one — and if you book anyway, I&apos;ll
-          tell you exactly that.
+          Nothing here needs fixing. If that&apos;s still true with your real
+          numbers, you don&apos;t need to book a call. If you book one
+          anyway, I&apos;ll tell you that.
         </p>
         <Restart onReset={onReset} />
       </div>
@@ -341,11 +341,12 @@ function Results({
         , every month it stays like this.
       </h2>
       <p className="mt-4 max-w-[64ch] text-base leading-relaxed text-muted">
-        Worked from what a {vertical.label.toLowerCase()} business typically
-        sees — about {typicals.leads} enquiries a month at {usd(typicals.job)} a
-        job — against published benchmarks for how many slip at each step, and
-        counting only the share you&apos;d have won. That middle part is why
-        it&apos;s a range.{capped ? " Held deliberately conservative." : ""}
+        This is based on what a typical {vertical.label.toLowerCase()} business
+        gets: about {typicals.leads} leads a month at {usd(typicals.job)} a
+        job. We used published industry numbers for how many leads get lost
+        at each step, and only counted the jobs you would have won. That
+        last part is why it&apos;s a range, not one number.
+        {capped ? " We kept this number low on purpose." : ""}
       </p>
 
       <div className="mt-7 border-t border-ink/10">
@@ -384,13 +385,13 @@ function Results({
           reason to book, and the SOP's promise. */}
       <div className="mt-8 border-l-2 border-accent pl-5">
         <p className="max-w-[54ch] text-[17px] font-semibold leading-snug text-ink">
-          That&apos;s your industry&apos;s number. On a 15-minute call we put
-          yours in its place.
+          That&apos;s the number for a typical business in your industry. On
+          a 15-minute call, we work out your actual number.
         </p>
         <p className="mt-2 max-w-[58ch] text-[15px] leading-relaxed text-muted">
-          Your real enquiry volume, what a job is actually worth to you, and
-          the leaks these six questions couldn&apos;t cover — a full
-          diagnosis looks at seventeen.
+          We use how many leads you really get, what a job is really worth
+          to you, and the problems these six questions didn&apos;t cover. The
+          full check looks at seventeen.
         </p>
       </div>
 

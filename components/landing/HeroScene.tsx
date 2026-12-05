@@ -47,7 +47,7 @@ export default function HeroScene() {
 
       <FloatCard className="hidden sm:block right-0 bottom-[6px] w-[210px] -rotate-[2deg]" label="Missed call · 6:47 PM" dot="bg-[#C64C3F]">
         <b>Text sent 8 seconds later</b>
-        <small>Before she dialled the next result.</small>
+        <small>Before she called another company.</small>
       </FloatCard>
     </div>
   );

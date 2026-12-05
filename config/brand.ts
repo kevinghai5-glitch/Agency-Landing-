@@ -10,6 +10,11 @@ export const BRAND_NAME = "ReclaimedHQ";
  *  and a LinkedIn link, so the name shown must not contradict the profile it
  *  links to; "Kevin" is true and stays consistent with kevin@ on email. */
 export const FOUNDER_NAME = "Kevin";
+/** Full name and profile — used in the hidden structured data (lib/seo.ts)
+ *  and llms.txt, so a search for the name connects to the business. Kevin
+ *  supplied the profile on 2026-12-05. Not shown in the page itself. */
+export const FOUNDER_FULL_NAME = "Kevin Ghai";
+export const FOUNDER_LINKEDIN = "https://www.linkedin.com/in/kevin-ghai-724b1327b/";
 
 /**
  * Legal entity behind the brand. Federal CBCA numbered corporation, Ontario.
@@ -135,9 +140,31 @@ export const TEXT_US_URL = "/text-us";
  *   WHAT_WE_DO_URL  what gets built — the infrastructure and the workflows.
  *   SCAN_URL        the free scan + internal-leaks quiz.
  */
+/**
+ * The live site's one official address: www (the apex is a redirect).
+ * Canonical URLs, the sitemap, structured data and llms.txt all build on
+ * it, so search engines never split credit between versions.
+ */
+export const SITE_URL = "https://www.reclaimedhq.net";
+
+/** Where we sell (Kevin, 2026-12-05: "Canada and USA. full stop."). Roofers
+ *  first, but every trade in config/trades.ts is accepted. */
+export const SERVICE_COUNTRIES = ["Canada", "United States"] as const;
+
+/** Questions owners ask — linked from the footer, not the nav (the nav is
+ *  the three funnel pages only). */
+export const FAQ_URL = "/faq";
+
 export const HOME_URL = "/";
 export const WHAT_WE_DO_URL = "/what-we-do";
 export const SCAN_URL = "/scan";
+
+/** One page per workflow (app/what-we-do/[id]) — reached from its demo,
+ *  from the roofing page and the sitemap, never from the nav. */
+export const workflowUrl = (id: string) => `${WHAT_WE_DO_URL}/${id}`;
+
+/** The roofing page — the first trade page. Footer link, not nav. */
+export const ROOFING_URL = "/roofing";
 
 export const NAV_LINKS = [
   { href: HOME_URL, label: "Home" },

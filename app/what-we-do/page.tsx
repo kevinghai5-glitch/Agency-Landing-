@@ -1,15 +1,19 @@
-import type { Metadata } from "next";
-import { BRAND_NAME } from "@/config/brand";
+import { BRAND_NAME, WHAT_WE_DO_URL } from "@/config/brand";
+import { pageMetadata, servicesLd } from "@/lib/seo";
+import JsonLd from "@/components/seo/JsonLd";
 import WwdHero from "@/components/what-we-do/WwdHero";
 import Board from "@/components/what-we-do/Board";
 import NotForYou from "@/components/what-we-do/NotForYou";
 import WwdClosing from "@/components/what-we-do/WwdClosing";
 
-export const metadata: Metadata = {
-  title: `What we do — ${BRAND_NAME}`,
+// No counts in the title or description either: the page must never read
+// as a closed menu of N things.
+export const metadata = pageMetadata({
+  path: WHAT_WE_DO_URL,
+  title: `What We Build: Lead Response, Booking and Follow-Up — ${BRAND_NAME}`,
   description:
-    "The AI system we install into home exterior and emergency service businesses to answer every enquiry they already get — around the clock.",
-};
+    "Every lead answered, booked and followed up: instant replies to website forms, missed-call text-back, booking reminders, quote follow-up and review requests, built around your business. Tap any one to watch a demo.",
+});
 
 /**
  * /what-we-do — the approved mock:
@@ -40,6 +44,7 @@ export const metadata: Metadata = {
 export default function WhatWeDoPage() {
   return (
     <main>
+      <JsonLd data={servicesLd()} />
       <WwdHero />
       <Board />
       <NotForYou />

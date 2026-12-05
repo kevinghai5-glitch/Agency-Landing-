@@ -1,12 +1,13 @@
-import type { Metadata } from "next";
-import { BRAND_NAME } from "@/config/brand";
+import { BRAND_NAME, SCAN_URL } from "@/config/brand";
+import { pageMetadata } from "@/lib/seo";
 import ScanStepper from "@/components/scan/ScanStepper";
 
-export const metadata: Metadata = {
-  title: `Free scan — ${BRAND_NAME}`,
+export const metadata = pageMetadata({
+  path: SCAN_URL,
+  title: `Free Lead Scan for Home Service Businesses — ${BRAND_NAME}`,
   description:
     "Six questions about what happens after someone contacts your business, priced against what your trade typically loses. No signup, nothing sent anywhere.",
-};
+});
 
 /**
  * /scan — the free scan. Six questions from the Zoom playbook (§5.4) and

@@ -1,5 +1,4 @@
 import Link from "next/link";
-import type { Metadata } from "next";
 import {
   BRAND_NAME,
   CONTACT_EMAIL,
@@ -9,11 +8,13 @@ import {
   LEGAL_LAST_UPDATED,
   PRIVACY_URL,
 } from "@/config/brand";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
+  path: "/terms",
   title: `Terms of Service — ${BRAND_NAME}`,
   description: `The terms that apply to ${BRAND_NAME}'s free scan and done-for-you conversion recovery systems.`,
-};
+});
 
 /**
  * ⚠️ TEMPLATE, NOT LEGAL ADVICE. Written plainly to satisfy carrier A2P

@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import type { Workflow } from "@/config/workflows";
 import { DEMOS, type Owner, type Side } from "@/config/demos";
 import Phone from "./demo/Phone";
@@ -13,6 +14,11 @@ import "./demo/demo.css";
  *   HEADER   name · the set-up in plain words                 [Replay] [Close]
  *   STAGE    the customer's phone  |  With it / Without it  |  the owner's phone
  *                                     one line about each
+ *
+ * HOW IT WORKS: a quiet link at the end of the set-up line to the
+ * workflow's own page (/what-we-do/{id}), when the demo is opened from
+ * anywhere but that page (2026-12-05). It is how visitors — and search
+ * engines — get from the board to the pages.
  *
  * No footer. The payoff line, the "hands off to" pills and the examples
  * line used to sit under the phones; none of it meant anything to an owner
@@ -53,9 +59,12 @@ function reducedMotion() {
 export default function DemoPanel({
   workflow,
   onClose,
+  pageHref,
 }: {
   workflow: Workflow;
   onClose: () => void;
+  /** The workflow's own page, linked from the header. */
+  pageHref?: string;
 }) {
   const demo = DEMOS[workflow.id];
 
@@ -137,6 +146,14 @@ export default function DemoPanel({
                 <>
                   {" "}
                   <span className="rd-next">This is what happens next.</span>
+                </>
+              )}
+              {pageHref && (
+                <>
+                  {" "}
+                  <Link href={pageHref} className="rd-more">
+                    How it works
+                  </Link>
                 </>
               )}
             </p>

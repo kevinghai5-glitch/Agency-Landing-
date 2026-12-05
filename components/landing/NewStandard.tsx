@@ -13,18 +13,18 @@ import SwipeRow from "@/components/ui/swipe-row";
  * public/img/system.webp.
  */
 const MANUAL = [
-  "Form fills wait for the morning.",
+  "Website forms wait until the morning.",
   "Missed calls stay missed.",
   "One follow-up, if someone remembers.",
-  "Weekends are a closed sign.",
-  "Old quotes never get a second look.",
+  "Nobody answers on weekends.",
+  "Old quotes never get followed up.",
 ];
 const SYSTEM = [
   "Answered in seconds, day or night.",
-  "Missed call, text back in eight seconds.",
-  "Four follow-ups over sixteen days, then sixty more.",
+  "Missed calls get a text back in eight seconds.",
+  "Four follow-ups over sixteen days, then more over the next sixty days.",
   "Evenings and weekends booked while you sleep.",
-  "Your phone buzzes the moment a lead is hot.",
+  "You get an alert the moment a lead is ready to buy.",
 ];
 
 export default function NewStandard() {

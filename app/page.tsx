@@ -1,9 +1,18 @@
+import { BRAND_NAME } from "@/config/brand";
+import { pageMetadata } from "@/lib/seo";
 import LandingHero from "@/components/landing/LandingHero";
 import TradesTicker from "@/components/landing/TradesTicker";
 import WatchPanel from "@/components/landing/WatchPanel";
 import NewStandard from "@/components/landing/NewStandard";
 import CallAndSystem from "@/components/landing/CallAndSystem";
 import LandingFinalCta from "@/components/landing/LandingFinalCta";
+
+export const metadata = pageMetadata({
+  path: "/",
+  title: `${BRAND_NAME} — AI Lead Follow-Up for Roofers and Home Services`,
+  description:
+    "Custom AI that answers, books and follows up every lead for roofers and home service businesses in Canada and the US: missed-call text-back, instant replies and quote follow-up.",
+});
 
 /**
  * / — the home page, built from the approved mock (V3 final):

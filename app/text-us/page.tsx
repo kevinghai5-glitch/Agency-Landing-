@@ -1,5 +1,4 @@
 import Link from "next/link";
-import type { Metadata } from "next";
 import {
   BRAND_NAME,
   BUSINESS_PHONE,
@@ -8,11 +7,13 @@ import {
   CONTACT_MAILTO,
   PRIVACY_URL,
 } from "@/config/brand";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
+  path: "/text-us",
   title: `Text us — ${BRAND_NAME}`,
   description: `Start a conversation with ${BRAND_NAME}.`,
-};
+});
 
 /**
  * A dedicated, form-free page for starting a chat. The widget itself is

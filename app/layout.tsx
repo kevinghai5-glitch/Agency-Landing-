@@ -9,7 +9,10 @@ import {
   BRAND_NAME,
   BOOKING_URL_IS_PLACEHOLDER,
   GHL_CHAT_WIDGET_ID,
+  SITE_URL,
 } from "@/config/brand";
+import { siteGraph } from "@/lib/seo";
+import JsonLd from "@/components/seo/JsonLd";
 import { GA_ID } from "@/lib/analytics";
 import ChatWidgetEvents from "@/components/ChatWidgetEvents";
 import "./globals.css";
@@ -31,13 +34,19 @@ const jakarta = Plus_Jakarta_Sans({
   display: "swap",
 });
 
-// Site default = the landing page. /scan and the secondary pages set their
-// own title/description.
+// Site-wide defaults. Every page sets its own title, description and
+// canonical URL through pageMetadata() in lib/seo.ts; these are the
+// fallbacks, plus what all pages share. metadataBase turns every relative
+// URL (canonicals, the share image) into the live www address.
 export const metadata: Metadata = {
-  title: `${BRAND_NAME} — Turn more of your existing leads into paying customers`,
+  metadataBase: new URL(SITE_URL),
+  title: `${BRAND_NAME} — AI Lead Follow-Up for Roofers and Home Services`,
   description:
-    "We install a full-time AI system into home exterior and emergency service businesses that responds to, follows up with, and converts leads around the clock.",
+    "Custom AI that answers, books and follows up every lead for roofers and home service businesses in Canada and the US.",
+  applicationName: BRAND_NAME,
   robots: { index: true, follow: true },
+  openGraph: { siteName: BRAND_NAME, type: "website", locale: "en_CA" },
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = {
@@ -59,6 +68,9 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <body className="font-sans font-medium antialiased">
+        {/* The business, its founder and the site, for search engines and
+            AI assistants (lib/seo.ts). Invisible. */}
+        <JsonLd data={siteGraph()} />
         {/* Re-applies a saved dark choice before first paint, so there is
             no white flash. Light is the default; see components/ThemeToggle. */}
         <Script id="theme-init" strategy="beforeInteractive">

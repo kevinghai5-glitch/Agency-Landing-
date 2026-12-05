@@ -76,8 +76,8 @@ const DAY = [
 /** The three nudges, each a fixed first message: the estimate, the long quiet, the review. */
 const NUDGES = [
   "Any questions on the estimate we sent?",
-  "No pressure on the quote. We’re around.",
-  "Mind leaving us a quick review?",
+  "No pressure on the quote. We’re here if you have questions.",
+  "Would you leave us a quick review?",
 ];
 
 const GREY = "text-[#8e8e93]";

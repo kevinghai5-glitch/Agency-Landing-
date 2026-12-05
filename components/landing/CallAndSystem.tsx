@@ -47,7 +47,7 @@ export default function CallAndSystem() {
           Thirty minutes. <em className="not-italic text-accent">One number.</em>
         </h2>
         <p className="mt-2.5 text-base text-muted">
-          A real monthly figure on what&apos;s slipping — from your volume, not estimates.
+          A real monthly number for the money you&apos;re losing, worked out from your own leads, not guesses.
         </p>
         <div className="mt-7">
           <div>
@@ -108,7 +108,7 @@ export default function CallAndSystem() {
             Every enquiry. <em className="not-italic text-accent">One path.</em>
           </h2>
           <p className="mt-2.5 text-base text-muted">
-            Every enquiry lands on one board; each stage sets off the next follow-up on its own.
+            Every lead goes into one app. When a lead moves to the next step, the next follow-up goes out on its own.
           </p>
         </div>
         <div className="flex flex-wrap gap-2">

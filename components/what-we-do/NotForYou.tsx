@@ -28,16 +28,16 @@ export default function NotForYou() {
         {/* Side by side from md; on phones, swiped rather than stacked. */}
         <SwipeRow label="Who this isn't for" gridClassName="sm:gap-3 md:grid-cols-2">
           <Reason title="You don't have enquiries coming in yet">
-            This system works on the leads you already get — it answers them
-            faster and chases them longer. It doesn't find you new ones. If
-            the phone isn't ringing at all, we're the wrong call, and we'll
-            tell you that rather than take the money.
+            This system works on the leads you already get. It answers them
+            faster and follows up with them for longer. It doesn't find you
+            new leads. If nobody is calling you yet, we're not the right fit,
+            and we'll tell you that instead of taking your money.
           </Reason>
           <Reason title="You already answer everything, fast">
-            If someone picks up every call inside a few minutes, replies to
-            every form the same hour and chases every quiet quote, there's
-            nothing here for us to recover. That's rare — but if it's you,
-            you don't need us.
+            If someone answers every call within a few minutes, replies to
+            every form within the hour and follows up on every quote that
+            gets no reply, there's nothing for us to fix. That's rare, but if
+            it's you, you don't need us.
           </Reason>
         </SwipeRow>
       </div>

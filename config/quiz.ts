@@ -90,12 +90,12 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     rates: { 1: [0.01, 0.025], 2: [0.03, 0.06], 3: [0.03, 0.06] },
     restate: {
       1: "You said after-hours leads get voicemail and wait for a morning callback.",
-      2: "You said after-hours leads sit until someone checks.",
+      2: "You said after-hours leads wait until someone checks.",
     },
     restateUntracked: "You're not sure what happens to after-hours leads.",
     mechanism:
-      "Evenings are when owners finally sit down to deal with this stuff — the ones who can't reach you book whoever answers.",
-    clean: "After-hours response sounds handled — not where you're leaking.",
+      "Evenings are when homeowners finally have time to deal with this. If they can't reach you, they book whoever answers.",
+    clean: "Your after-hours replies sound good. You're not losing leads here.",
     beforeMild: "After-hours leads wait for a morning callback",
     beforeBad: "Leads wait overnight",
     beforeUntracked: "Nobody knows what happens after hours",
@@ -123,8 +123,8 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     },
     restateUntracked: "You don't know how many calls you're missing.",
     mechanism:
-      "Most callers who reach voicemail don't leave a message — they dial the next name on the list.",
-    clean: "Missed calls get an instant text back — that leak's plugged.",
+      "Most callers who get voicemail don't leave a message. They call another company instead.",
+    clean: "Missed calls already get a text back. You're not losing leads here.",
     beforeMild: "Missed calls wait for a callback",
     beforeBad: "Missed calls vanish",
     beforeUntracked: "Nobody counts the missed calls",
@@ -144,17 +144,17 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     ],
     rates: { 1: [0.01, 0.025], 2: [0.03, 0.06], 3: [0.03, 0.06] },
     restate: {
-      1: "You said daytime enquiries wait a few hours for a reply.",
-      2: "You said daytime enquiries wait until later, or the next day.",
+      1: "You said daytime leads wait a few hours for a reply.",
+      2: "You said daytime leads wait until later that day, or the next day.",
     },
-    restateUntracked: "You're not tracking how fast enquiries get answered.",
+    restateUntracked: "You're not tracking how fast leads get answered.",
     mechanism:
-      "A form fill is someone ready to talk right now — by tomorrow they've usually talked to someone else.",
-    clean: "Form fills get answered inside five minutes — that's how it should work.",
-    beforeMild: "Form fills wait hours",
-    beforeBad: "Form fills wait days",
+      "Someone who fills out a form wants to talk now. By tomorrow, they've usually talked to another company.",
+    clean: "Website forms get answered within five minutes. That's how it should work.",
+    beforeMild: "Website forms wait hours for a reply",
+    beforeBad: "Website forms wait days for a reply",
     beforeUntracked: "Nobody tracks response time",
-    after: "Every form fill answered in under five minutes",
+    after: "Every website form answered in under five minutes",
   },
   {
     id: "quote-follow-up",
@@ -171,14 +171,14 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     rates: { 1: [0.015, 0.03], 2: [0.035, 0.06], 3: [0.05, 0.09] },
     restate: {
       1: "You said quotes get one follow-up — if someone remembers.",
-      2: "You said quotes that go quiet usually get nothing.",
-      3: "You said quotes that go quiet get nothing — you move on.",
+      2: "You said quotes with no reply usually don't get followed up.",
+      3: "You said quotes with no reply don't get followed up. You move on.",
     },
     mechanism:
-      "A quote that went quiet isn't a no — it's a maybe nobody asked twice.",
-    clean: "Your quote follow-up sounds tight — not where you're leaking.",
+      "A quote with no reply isn't a no. Usually, nobody followed up a second time.",
+    clean: "Your quote follow-up sounds good. You're not losing leads here.",
     beforeMild: "Quotes get one follow-up, sometimes",
-    beforeBad: "Quiet quotes are left for dead",
+    beforeBad: "Quotes with no reply get dropped",
     after: "Every quote followed up until it's a yes or a no",
   },
   {
@@ -200,12 +200,12 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     },
     restateUntracked: "You're not tracking no-shows at all.",
     mechanism:
-      "A no-show already wanted the appointment — silence is how they stay gone.",
-    clean: "Bookings get reminded and recovered — handled.",
+      "A no-show already wanted the appointment. If nobody contacts them, they don't come back.",
+    clean: "Bookings get reminders and no-shows get rebooked. You're not losing leads here.",
     beforeMild: "No-shows get a call if someone notices",
     beforeBad: "No-shows never hear from you again",
     beforeUntracked: "No-shows aren't even counted",
-    after: "Every booking confirmed, reminded, and recovered",
+    after: "Every booking confirmed and reminded, and every no-show rebooked",
   },
   {
     id: "went-cold",
@@ -225,23 +225,23 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     ],
     rates: { 1: [0.015, 0.03], 2: [0.035, 0.07], 3: [0.035, 0.07] },
     restate: {
-      1: "You said enquiries that go cold hear from you if someone thinks of it.",
-      2: "You said an enquiry that goes cold is finished.",
+      1: "You said leads who stop replying only hear from you if someone remembers.",
+      2: "You said a lead who stops replying is given up on.",
     },
-    restateUntracked: "You said you couldn't list the enquiries that went cold.",
+    restateUntracked: "You said you couldn't list the leads who stopped replying.",
     mechanism:
-      "Roof and restoration jobs run long — a March enquiry is often a September job, for whoever stayed in touch.",
-    clean: "Cold enquiries stay on a sequence — most businesses drop them.",
-    beforeMild: "Cold enquiries hear from you if someone remembers",
-    beforeBad: "An enquiry that goes cold is finished",
-    beforeUntracked: "Nobody could name the enquiries that went cold",
-    after: "Every cold enquiry nurtured for sixty days",
+      "Roofing and restoration jobs take a long time to close. Someone who contacts you in March often books in September, with whoever kept in touch.",
+    clean: "Leads who stop replying keep getting follow-ups. Most businesses give up on them.",
+    beforeMild: "Old leads only hear from you if someone remembers",
+    beforeBad: "Leads who stop replying are given up on",
+    beforeUntracked: "Nobody knows which leads stopped replying",
+    after: "Every lead who stops replying gets follow-ups for sixty days",
   },
 ];
 
 /** Rendered under every untracked (assumed) finding. */
 export const UNTRACKED_LINE =
-  "You're not measuring this — untracked leaks are usually the biggest ones.";
+  "You're not tracking this. The problems nobody tracks are usually the biggest ones.";
 
 /**
  * Believability caps (see lib/quizMath.ts). Booked revenue for the trade

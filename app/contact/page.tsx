@@ -1,5 +1,4 @@
 import Link from "next/link";
-import type { Metadata } from "next";
 import {
   BRAND_NAME,
   BUSINESS_PHONE,
@@ -8,11 +7,13 @@ import {
   CONTACT_MAILTO,
   FULL_ADDRESS_LINES,
 } from "@/config/brand";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
+  path: "/contact",
   title: `Contact — ${BRAND_NAME}`,
   description: `How to reach ${BRAND_NAME}: email, phone and business address.`,
-};
+});
 
 /**
  * Contact page — the one place the FULL postal address appears.

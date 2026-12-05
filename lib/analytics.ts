@@ -64,7 +64,7 @@ export const analytics = {
   /** THE conversion. `from` says which page sent them. */
   bookingClick: (from: string) => track("booking_click", { from }),
 
-  demoOpen: (workflowId: string, via: "card" | "handoff") =>
+  demoOpen: (workflowId: string, via: "card" | "handoff" | "page") =>
     track("demo_open", { workflow: workflowId, via }),
 
   chatOpen: () => track("chat_open"),

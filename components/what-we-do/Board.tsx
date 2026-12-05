@@ -86,6 +86,7 @@ export default function Board() {
         workflow={openId ? WORKFLOW_BY_ID[openId] ?? null : null}
         originId={originId}
         onClose={close}
+        pageLinks
       />
       <section id="installed" className="mx-auto max-w-[1600px] px-5 pt-2 sm:px-8 xl:px-12">
         <div className="panel">

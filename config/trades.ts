@@ -34,3 +34,8 @@ export const TRADES = [
   { label: "Electrical", img: "/img/trade-electrical.jpg" },
   { label: "Locksmith", img: "/img/trade-locksmith.jpg" },
 ] as const;
+
+/** A trade's name inside a sentence: lower case, except acronyms (HVAC),
+ *  with "&" spelled out. */
+export const tradeInSentence = (label: string) =>
+  (label === label.toUpperCase() ? label : label.toLowerCase()).replace(/ & /g, " and ");
