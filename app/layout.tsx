@@ -45,6 +45,9 @@ export const metadata: Metadata = {
     "Custom AI that answers, books and follows up every lead for roofers and home service businesses in Canada and the US.",
   applicationName: BRAND_NAME,
   robots: { index: true, follow: true },
+  // Google Search Console ownership check (Kevin, 2026-12-07). Remove it and
+  // Search Console loses access to the site.
+  verification: { google: "DIvoOdeHUrgnnLLSb4U6qZ-0GwrVPPqY3XVg67nw2cs" },
   openGraph: { siteName: BRAND_NAME, type: "website", locale: "en_CA" },
   twitter: { card: "summary_large_image" },
 };
