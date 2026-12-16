@@ -24,7 +24,7 @@ const SYSTEM = [
   "Missed calls get a text back in eight seconds.",
   "Four follow-ups over sixteen days, then more over the next sixty days.",
   "Evenings and weekends booked while you sleep.",
-  "You get an alert the moment a lead is ready to buy.",
+  "You get an alert the moment a lead texts back.",
 ];
 
 export default function NewStandard() {

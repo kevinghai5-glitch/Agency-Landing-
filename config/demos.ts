@@ -43,7 +43,12 @@ export interface Note {
 
 export type ThreadItem =
   | { stamp: string }
-  | { from: "them" | "me"; text: string }
+  | {
+      from: "them" | "me";
+      text: string;
+      /** Written by the 24/7 Service Agent: the bubble says so. */
+      ai?: boolean;
+    }
   | { from: "them" | "me"; photo: string };
 
 export interface Thread {
@@ -199,6 +204,8 @@ const PEOPLE = { a: SARAH, b: YOU };
 const s = (wait: number, step: Omit<Step, "wait"> = {}): Step => ({ wait, ...step });
 const at = (stamp: string): ThreadItem => ({ stamp });
 const them = (text: string): ThreadItem => ({ from: "them", text });
+/** A reply the 24/7 Service Agent wrote. Never on a standard workflow. */
+const agent = (text: string): ThreadItem => ({ from: "them", text, ai: true });
 const me = (text: string): ThreadItem => ({ from: "me", text });
 const sms = (...items: ThreadItem[]): Thread => ({ name: BIZ, initials: "AR", items });
 const dm = (...items: ThreadItem[]): Thread => ({ kind: "dm", name: BIZ, handle: "apexroofing", initials: "AR", items });
@@ -487,50 +494,40 @@ export const DEMOS: Record<string, Demo> = {
     },
   },
 
+  // ANY reply sets this off (Kevin, 2026-12-16), so it runs on the missed-call
+  // chat and her ordinary answer. Never make it look like she has to ask for
+  // a call first.
   "owner-hot-lead-alert": {
-    sub: "A customer says she’s ready.",
+    sub: "A customer texts you back.",
     people: PEOPLE,
     without: {
       captions: [
-        "**Sarah** asks for a call, and waits by her phone.",
+        "**Sarah** texts back, and waits by her phone.",
         "**You** don’t see it until you check your messages, two hours later.",
       ],
-      a: {
-        date: TUE,
-        thread: sms(at("Today 8:12 PM"), them(INSTANT_TEXT), me("Yes please. Can someone call me tonight?")),
-      },
-      b: { date: TUE },
+      a: { date: WED, thread: sms(at("Today 6:47 PM"), them(MISSED_TEXT), me(MISSED_REPLY)) },
+      b: { date: WED },
       steps: [
-        s(0, { focus: "a", a: { screen: "thread", time: "8:13", msgs: 2 }, b: { screen: "lock", time: "8:13" } }),
-        s(700, { type: "a" }),
-        s(1500, { a: { time: "9:05" } }),
-        s(1500, { focus: "b", b: { time: "10:14" } }),
+        s(0, { focus: "a", a: { screen: "thread", time: "6:47", msgs: 3 }, b: { screen: "lock", time: "6:47" } }),
+        s(2200, { a: { time: "7:40" } }),
+        s(1500, { focus: "b", b: { time: "8:48" } }),
       ],
     },
     with: {
       captions: [
-        "**Sarah** asks for a call, and her phone rings a minute later. It’s you.",
+        "**Sarah** texts back, and her phone rings a minute later. It’s you.",
         "**You** get an alert with her name and number, and call her.",
       ],
-      a: {
-        date: TUE,
-        thread: sms(at("Today 8:12 PM"), them(INSTANT_TEXT), me("Yes please. Can someone call me tonight?")),
-      },
+      a: { date: WED, thread: sms(at("Today 6:47 PM"), them(MISSED_TEXT), me(MISSED_REPLY)) },
       b: {
-        date: TUE,
-        notes: [
-          rhq(
-            "Apex Roofing · Alert",
-            `Hot lead: ${HER}, ${HER_NUM} — “Shingles off after the storm.” Call her now.`,
-          ),
-        ],
+        date: WED,
+        notes: [rhq("Apex Roofing · Alert", `Hot lead: ${HER}, ${HER_NUM} — “${MISSED_REPLY}” Call her now.`)],
       },
       steps: [
-        s(0, { focus: "a", a: { screen: "thread", time: "8:13", msgs: 2 }, b: { screen: "lock", time: "8:13" } }),
-        s(700, { type: "a" }),
-        s(900, { focus: "b", b: { time: "8:14", notes: 1 }, buzz: "b" }),
+        s(0, { focus: "a", a: { screen: "thread", time: "6:47", msgs: 3 }, b: { screen: "lock", time: "6:47" } }),
+        s(2000, { focus: "b", b: { time: "6:48", notes: 1 }, buzz: "b" }),
         s(2200, { b: { screen: "call", call: calling(HER) } }),
-        s(1400, { focus: "a", a: { screen: "call", time: "8:14", call: { mode: "incoming", name: BIZ, sub: "mobile" }, ringing: true } }),
+        s(1400, { focus: "a", a: { screen: "call", time: "6:48", call: { mode: "incoming", name: BIZ, sub: "mobile" }, ringing: true } }),
         s(2800, { a: { ringing: false, call: { mode: "active", sub: "0:03" } }, b: { call: { mode: "active", sub: "0:03" } } }),
       ],
     },
@@ -1056,7 +1053,7 @@ export const DEMOS: Record<string, Demo> = {
       ],
       a: {
         date: WED,
-        thread: sms(at("Today 6:47 PM"), them(MISSED_TEXT), me(AGENT_Q), them(AGENT_OFFER), me(AGENT_PICK), them(AGENT_BOOKED)),
+        thread: sms(at("Today 6:47 PM"), them(MISSED_TEXT), me(AGENT_Q), agent(AGENT_OFFER), me(AGENT_PICK), agent(AGENT_BOOKED)),
       },
       b: { date: WED, calendar: TOMORROW },
       steps: [

@@ -92,6 +92,6 @@ export const ROOFING_FAQ: Faq[] = [
   },
   {
     q: "Will homeowners know it's automatic?",
-    a: "The standard build sends a short first message under your business name the moment someone reaches out, and you get an alert on your phone when someone's ready to buy, so you can call them. If you want AI to text back and forth with them and book inspections, that's our 24/7 Service Agent, an add-on we talk about on the call.",
+    a: "The standard build sends a short first message under your business name the moment someone reaches out, and you get an alert on your phone when they text back, so you can call them. If you want AI to text back and forth with them and book inspections, that's our 24/7 Service Agent, an add-on we talk about on the call.",
   },
 ];

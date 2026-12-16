@@ -105,8 +105,8 @@ export const WORKFLOWS: Workflow[] = [
     name: "Owner Hot‑Lead Alert",
     short: "Owner Hot‑Lead",
     group: "always",
-    line: "When a lead is ready to buy, you get an alert on your phone so you can call them right away.",
-    trigger: "a lead is marked Qualified in the app (a serious buyer), or someone replies to a quote follow-up text.",
+    line: "When a lead texts you back, you get an alert on your phone so you can call them right away.",
+    trigger: "a lead texts you back. Any reply sets it off, unless you want it set up differently.",
   },
   {
     id: "arrival-confirmation",

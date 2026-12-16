@@ -14,7 +14,7 @@ import type { Faq } from "./faq";
  * 2 years old, not leaving them assuming"). Say exactly what happens and
  * who does it. No idioms, no British phrasing ("ringing round"), no clever
  * lines, no jargon a roofer would have to work out. If a word needs
- * explaining (Qualified, Quote Sent), explain it.
+ * explaining (Quote Sent), explain it.
  *
  * THE COPY RULES BIND IT TOO:
  *  • No prices or dollar figures. No invented results, stats or reviews.
@@ -124,17 +124,17 @@ export const WORKFLOW_PAGES: Record<string, WorkflowPage> = {
     related: ["estimate-follow-up", "missed-call-text-back", "instant-lead-response"],
     seo: "Hot Lead Alerts for Home Service Business Owners",
     description:
-      "When a lead is ready to buy, you get an alert on your phone with their name and number, so you can call them right away.",
-    lede: "Some leads can wait an hour. Someone who texts \"can you call me tonight?\" can't. When a lead is ready to buy, you get an alert on your phone with their name, their number and what they said, so you can call them right away.",
+      "When a lead texts you back, you get an alert on your phone with their name and number, so you can call them right away.",
+    lede: "When a lead texts you back, you get an alert on your phone with their name, their number and what they said, so you can call them right away. Any reply sets it off. They don't have to ask for a call. If you only want alerts for some replies, we set it up that way.",
     steps: [
-      "A lead is marked Qualified in the ReclaimedHQ app (that means they're a serious buyer), or someone replies to one of your quote follow-up texts.",
+      "A lead replies to one of your texts. It can be any reply, even just \"shingles came off\".",
       "You get an alert on your phone with their name, their number and what they said.",
-      "You call them right away, while they're still expecting your call.",
+      "You call them right away, before they call another company.",
     ],
     faq: [
       {
         q: "Will I get an alert for every lead?",
-        a: "No. You only get one when a lead is marked Qualified or someone replies to a quote follow-up. Every other lead waits in the app.",
+        a: "You get one when a lead texts you back, no matter what they say. If you only want alerts for some replies, tell us on the call and we set it up that way.",
       },
       {
         q: "Can someone on my team get the alert instead?",

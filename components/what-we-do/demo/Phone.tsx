@@ -444,6 +444,12 @@ function ThreadScreen({ thread, shown, compose }: { thread: Thread; shown: numbe
           }
           return (
             <div key={i} className={clsx("rd-msg", dir, on)}>
+              {it.ai && (
+                <span className="rd-msg-ai">
+                  <b>AI</b>
+                  24/7 Service Agent
+                </span>
+              )}
               {it.text}
             </div>
           );

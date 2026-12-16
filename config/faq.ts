@@ -38,11 +38,11 @@ export const FAQ: Faq[] = [
   },
   {
     q: "Will my customers feel like they're talking to a robot?",
-    a: "The standard build sends a short first message under your business name the moment someone reaches out, and your phone buzzes when someone's ready to buy, so you take it from there. If you want AI to carry the conversation, answer their questions and book them in, that's our 24/7 Service Agent, an add-on we go through on the call.",
+    a: "The standard build sends a short first message under your business name the moment someone reaches out, and you get an alert on your phone when they text back, so you can call them. If you want AI to carry the conversation, answer their questions and book them in, that's our 24/7 Service Agent, an add-on we go through on the call.",
   },
   {
     q: "What about junk leads and spam?",
-    a: "Every lead goes into one app, so you can quickly see which ones are real. You only get an alert when someone shows a strong buying signal or replies to a quote.",
+    a: "Every lead goes into one app, so you can quickly see which ones are real. You get an alert when a lead texts you back. If you get alerts you don't want, we change what sets them off.",
   },
   {
     q: "Does it work with the software I already use?",

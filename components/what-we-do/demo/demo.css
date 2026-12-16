@@ -733,6 +733,24 @@
   border-bottom-left-radius: calc(var(--u) * 9);
   z-index: -1;
 }
+/* who wrote it: on the 24/7 Service Agent's replies only */
+.rd-msg-ai {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 6);
+  margin-bottom: calc(var(--u) * 4);
+  font-size: calc(var(--u) * 13.5);
+  font-weight: 700;
+  line-height: 1.25;
+  color: #7e6229;
+}
+.rd-msg-ai b {
+  padding: calc(var(--u) * 1) calc(var(--u) * 6);
+  border-radius: calc(var(--u) * 6);
+  background: #8c6f38;
+  font-weight: 700;
+  color: #fff;
+}
 /* a photo she sent: just the picture, rounded, no bubble and no tail */
 .rd-msg.photo {
   padding: 0;
