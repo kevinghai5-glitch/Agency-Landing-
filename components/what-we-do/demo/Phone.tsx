@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, type ReactNode } from "react";
 import clsx from "clsx";
-import type { AppKind, Calendar, Owner, PhoneScript, PhoneState, Thread, Web } from "@/config/demos";
+import type { AppKind, Calendar, Note, Owner, PhoneScript, PhoneState, Thread, Web } from "@/config/demos";
 
 /**
  * ONE PHONE. Every screen it can show is in the DOM at once (call, lock
@@ -324,16 +324,7 @@ export default function Phone({
               {/* newest on top, as a real lock screen stacks them */}
               {notes
                 .map((n, i) => (
-                  <div key={i} className={clsx("rd-note", i < state.notes && "is-on")}>
-                    <span className={clsx("rd-ic", n.app)}>{APP_ICON[n.app]}</span>
-                    <div>
-                      <div className="rd-hd">
-                        <b>{n.title}</b>
-                        <time>{state.ago?.[i] ?? "now"}</time>
-                      </div>
-                      <p>{n.body}</p>
-                    </div>
-                  </div>
+                  <NoteCard key={i} note={n} on={i < state.notes} ago={state.ago?.[i]} />
                 ))
                 .reverse()}
             </div>
@@ -356,6 +347,22 @@ export default function Phone({
   );
 }
 
+/** One notification, on the lock screen or dropped down over an app. */
+function NoteCard({ note, on, ago = "now" }: { note: Note; on: boolean; ago?: string }) {
+  return (
+    <div className={clsx("rd-note", on && "is-on")}>
+      <span className={clsx("rd-ic", note.app)}>{APP_ICON[note.app]}</span>
+      <div>
+        <div className="rd-hd">
+          <b>{note.title}</b>
+          <time>{ago}</time>
+        </div>
+        <p>{note.body}</p>
+      </div>
+    </div>
+  );
+}
+
 /** The owner's day in the ReclaimedHQ app: what is booked, the gaps, and
  *  (at step 2) the booking the agent just made. 8 AM to 4 PM. */
 const CAL_FROM = 8;
@@ -371,7 +378,7 @@ function CalendarScreen({ cal, step }: { cal: Calendar; step: number }) {
         <div className="rd-cal-app">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/img/mark.png" alt="" />
-          Calendar
+          {cal.app ?? "Calendar"}
         </div>
         <div className="rd-cal-when">{cal.when}</div>
         <div className="rd-cal-day">{cal.day}</div>
@@ -385,7 +392,7 @@ function CalendarScreen({ cal, step }: { cal: Calendar; step: number }) {
         {cal.events.map((e, i) => (
           <div
             key={i}
-            className={clsx("rd-ev", e.kind, e.kind === "new" && step >= 2 && "is-on")}
+            className={clsx("rd-ev", e.kind, e.quiet && "quiet", e.kind === "new" && step >= 2 && "is-on")}
             style={{
               top: `calc(var(--hh) * ${e.from - CAL_FROM} + var(--u) * 1.5)`,
               height: `calc(var(--hh) * ${e.to - e.from} - var(--u) * 3)`,
@@ -397,6 +404,11 @@ function CalendarScreen({ cal, step }: { cal: Calendar; step: number }) {
           </div>
         ))}
       </div>
+      {cal.banner && (
+        <div className="rd-cal-ban">
+          <NoteCard note={cal.banner} on={step === 3} />
+        </div>
+      )}
     </div>
   );
 }

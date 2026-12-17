@@ -7,7 +7,7 @@ import HeroScene from "./HeroScene";
  * Home hero — the approved mock. Headline left with one highlighted phrase
  * ("booked jobs": black text on a gold marker stroke, `.marker` in
  * globals.css — NOT gold text, and the full stop stays outside the stroke;
- * Kevin, 2026-12-04), one sentence, gold + white pills and the fine print; the drawn scene
+ * Kevin, 2026-12-04), one sentence, gold + white pills and the fine print; the calendar demo
  * (HeroScene) on the right. The "Built for" niche chips run as a ticker
  * directly under the hero (TradesTicker).
  *

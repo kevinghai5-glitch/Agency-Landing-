@@ -22,8 +22,6 @@
   font-variant-numeric: normal;
   --rd-on-accent: rgb(var(--surface));
   --rd-chip-shadow: 0 1px 2px rgba(26, 24, 20, 0.14);
-  --rd-font-phone: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --rd-font-clock: ui-rounded, "SF Pro Rounded", -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", Roboto, sans-serif;
 }
 :root[data-theme="dark"] .rd {
   --rd-chip-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
@@ -252,6 +250,9 @@
    THE PHONE
    ========================================================================== */
 .rd-phone {
+  /* On the phone itself, because it is also used on its own (the home hero). */
+  --rd-font-phone: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --rd-font-clock: ui-rounded, "SF Pro Rounded", -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", Roboto, sans-serif;
   container-type: inline-size;
   width: var(--pw, 264px);
   flex: none;
@@ -1596,10 +1597,28 @@
   color: #6e6e73;
 }
 .rd-cal-app img {
+  box-sizing: border-box;
   width: calc(var(--u) * 20);
   height: calc(var(--u) * 20);
+  padding: calc(var(--u) * 2.4);
   border-radius: calc(var(--u) * 5);
+  background: #16140f;
+  object-fit: contain;
   display: block;
+}
+/* A notification dropped down over the calendar. */
+.rd-cal-ban {
+  position: absolute;
+  z-index: 6;
+  top: calc(var(--u) * 50);
+  left: calc(var(--u) * 9);
+  right: calc(var(--u) * 9);
+}
+.rd-cal-ban .rd-note {
+  background: #f6f6f8;
+}
+.rd-cal-ban .rd-note:not(.is-on) {
+  transform: translateY(calc(var(--u) * -40)) scale(0.96);
 }
 .rd-cal-when {
   margin-top: calc(var(--u) * 12);
@@ -1671,7 +1690,7 @@
   justify-content: center;
   transition: border-color 0.35s ease, background-color 0.35s ease, color 0.35s ease;
 }
-.rd-cal[data-step="1"] .rd-ev.open {
+.rd-cal[data-step="1"] .rd-ev.open:not(.quiet) {
   border-color: #34c759;
   background: rgba(52, 199, 89, 0.1);
   color: #1e7a3c;

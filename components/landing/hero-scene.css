@@ -1,0 +1,196 @@
+/* ==========================================================================
+   THE HOME HERO'S DEMO (HeroScene.tsx)
+
+   A phone on the right with three cards hanging off its left edge.
+   `--pw` is the phone's width (its height is twice that) and `--lap` is how
+   far a card reaches over it: just the bezel, never the calendar.
+
+     phones          cards in a row, then the phone, then the button
+     640px and up    the approved mock: phone right, cards left of it
+     narrow column   (small laptops) the same, with a smaller phone and
+                     cards that fit the room that is left
+   ========================================================================== */
+.hs {
+  container: hs / inline-size;
+  width: 100%;
+  margin-inline: auto;
+}
+.hs-stage {
+  --pw: 250px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 14px 10px;
+  max-width: 350px;
+  margin-inline: auto;
+}
+.hs-phone {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  justify-self: center;
+  width: var(--pw);
+}
+.hs-card {
+  box-sizing: border-box;
+  border-radius: 18px;
+  background: rgb(var(--surface));
+  color: rgb(var(--ink));
+  padding: 14px 16px;
+  box-shadow: 0 24px 50px rgba(26, 24, 20, 0.16), 0 2px 6px rgba(26, 24, 20, 0.06);
+  opacity: 0;
+  transform: translateY(8px) scale(0.97);
+  transition: opacity 0.3s ease, transform 0.45s cubic-bezier(0.2, 1.2, 0.35, 1);
+}
+.hs-card.is-on {
+  opacity: 1;
+  transform: none;
+}
+.hs-card b {
+  display: block;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.hs-card small {
+  display: block;
+  font-size: 12px;
+  line-height: 17px;
+  color: rgb(var(--muted));
+}
+.hs-card-t {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 6px;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  color: rgb(var(--muted));
+}
+.hs-card-t i {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgb(var(--accent));
+}
+.hs-lead {
+  grid-area: 1 / 1;
+}
+.hs-answered {
+  grid-area: 1 / 2;
+  width: 112px;
+  padding: 18px 10px;
+  text-align: center;
+}
+.hs-answered-t {
+  margin-bottom: 4px;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 700;
+  color: rgb(var(--muted));
+}
+.hs-answered-n {
+  font-size: 38px;
+  line-height: 1;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  color: rgb(var(--accent));
+}
+.hs-booked {
+  display: none;
+}
+.hs .hs-again {
+  grid-column: 1 / -1;
+  grid-row: 3;
+  justify-self: center;
+  min-height: 44px;
+  padding: 0 20px;
+  gap: 8px;
+  font-size: 14px;
+  white-space: nowrap;
+  box-shadow: 0 0 0 1px rgb(var(--ink) / 0.1), 0 1px 2px rgba(26, 24, 20, 0.06);
+}
+.hs-again svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
+
+/* ---------- 640px and up: the approved mock ---------- */
+@media (min-width: 640px) {
+  .hs {
+    max-width: 520px;
+  }
+  .hs-stage {
+    --pw: 264px;
+    --lap: 12px;
+    --edge: calc(var(--pw) - var(--lap));
+    /* The room left of the phone, plus a little of the gap beside the text. */
+    --room: calc(100cqw - var(--edge) + 12px);
+    position: relative;
+    display: block;
+    height: 560px;
+    max-width: none;
+  }
+  .hs-phone,
+  .hs-card,
+  .hs .hs-again {
+    position: absolute;
+  }
+  .hs-phone {
+    top: 16px;
+    right: 0;
+  }
+  .hs-card {
+    z-index: 2;
+    right: var(--edge);
+  }
+  .hs-lead {
+    top: 64px;
+    width: min(250px, var(--room));
+  }
+  .hs-answered {
+    top: 178px;
+  }
+  .hs-booked {
+    display: block;
+    top: 300px;
+    width: min(230px, var(--room));
+  }
+  .hs .hs-again {
+    top: 446px;
+    right: calc(var(--pw) + 22px);
+  }
+}
+@media (min-width: 1024px) {
+  .hs {
+    max-width: 600px;
+    margin-right: 0;
+  }
+  @container hs (max-width: 459px) {
+    .hs-stage {
+      --pw: 240px;
+    }
+    .hs-phone {
+      top: 40px;
+    }
+    .hs .hs-again {
+      right: calc(var(--pw) + 12px);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hs *,
+  .hs *::before,
+  .hs *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .hs .hs-again {
+    display: none;
+  }
+}

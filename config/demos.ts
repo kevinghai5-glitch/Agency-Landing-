@@ -107,11 +107,17 @@ export interface CalEvent {
   title: string;
   sub?: string;
   tag?: string;
+  /** An open gap that stays grey when the others light up. */
+  quiet?: boolean;
 }
 export interface Calendar {
+  /** The small line beside the logo. "Calendar" unless it says otherwise. */
+  app?: string;
   when: string;
   day: string;
   events: CalEvent[];
+  /** A notification that drops down over the calendar (`cal` count 3). */
+  banner?: Note;
 }
 
 /** Everything one phone CAN show in one version of a demo. */
@@ -145,7 +151,8 @@ export interface PhoneState {
   ringing?: boolean;
   lines: number;
   web: number;
-  /** Calendar: 1 = the open gaps light up, 2 = the new booking is in. */
+  /** Calendar: 1 = the open gaps light up, 2 = the new booking is in,
+   *  3 = and the calendar's `banner` notification is showing. */
   cal: number;
 }
 

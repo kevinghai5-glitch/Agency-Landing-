@@ -17,8 +17,8 @@ export const metadata = pageMetadata({
 /**
  * / — the home page, built from the approved mock (V3 final):
  *
- *   1. Hero — headline, one sentence, gold + white pills, the drawn phone
- *      scene; then the "Built for" niche chips as a news-bar ticker.
+ *   1. Hero — headline, one sentence, gold + white pills, the calendar demo
+ *      (it plays by itself); then the "Built for" niche chips as a news-bar ticker.
  *   2. The video, immediately: the hero points at it ("Watch below.") and
  *      it carries no heading of its own.
  *   3. Where this is going — the new-standard card: manual vs. system,
@@ -28,7 +28,7 @@ export const metadata = pageMetadata({
  *   5. Close — one line, one gold pill, on the bottom aurora.
  *
  *
- * No forms of any kind on this page (the scene's "form" is drawn).
+ * No forms of any kind on this page (the hero's phone is a picture).
  * Copy rules carry over: no invented dollar figures, no pricing, no
  * "guaranteed", no hype vocabulary.
  */
